@@ -112,6 +112,59 @@ function dcj_asegurar_zombia() {
 add_action( 'init', 'dcj_asegurar_zombia' );
 
 /**
+ * La sala de Desvelo no lleva el menú ni el reproductor encima.
+ *
+ * @param string[] $classes Clases del body.
+ * @return string[]
+ */
+function dcj_body_desvelo( $classes ) {
+	if ( is_page( 'desvelo' ) ) {
+		$classes[] = 'desvelo-sala';
+	}
+	return $classes;
+}
+add_filter( 'body_class', 'dcj_body_desvelo' );
+
+/**
+ * Crea /desvelo/ si todavía no existe.
+ * Disponible hasta el 18 de diciembre de 2026.
+ */
+function dcj_asegurar_desvelo() {
+	$guardada = (int) get_option( 'dcj_pagina_desvelo' );
+	if ( $guardada && 'publish' === get_post_status( $guardada ) ) {
+		return;
+	}
+	$pagina = get_page_by_path( 'desvelo' );
+	$id     = $pagina ? (int) $pagina->ID : wp_insert_post(
+		array(
+			'post_title'  => 'Desvelo',
+			'post_name'   => 'desvelo',
+			'post_type'   => 'page',
+			'post_status' => 'publish',
+		)
+	);
+	if ( $id && ! is_wp_error( $id ) ) {
+		update_option( 'dcj_pagina_desvelo', (int) $id, false );
+	}
+}
+add_action( 'init', 'dcj_asegurar_desvelo' );
+
+/**
+ * Excluir Desvelo del home, menús y RSS.
+ *
+ * @param WP_Query $query Query.
+ */
+function dcj_excluir_desvelo( $query ) {
+	if ( ! is_admin() && ( $query->is_home() || $query->is_feed() ) ) {
+		$excluir = (int) get_option( 'dcj_pagina_desvelo' );
+		if ( $excluir ) {
+			$query->set( 'post__not_in', array_merge( (array) $query->get( 'post__not_in' ), array( $excluir ) ) );
+		}
+	}
+}
+add_action( 'pre_get_posts', 'dcj_excluir_desvelo' );
+
+/**
  * Preconectar con Google Fonts y YouTube.
  *
  * @param array  $urls          URLs.
