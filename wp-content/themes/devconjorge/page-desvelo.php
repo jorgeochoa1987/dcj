@@ -59,11 +59,11 @@ if ( false === $contenido_html ) {
 	wp_die( 'Error al cargar el juego.' );
 }
 
-// Obtener el ID de Google Analytics.
-$ga_id = defined( 'DCJ_GA_ID' ) ? DCJ_GA_ID : get_option( 'dcj_ga_id', '' );
+// Obtener el ID de Google Analytics/Tag Manager.
+$ga_id = dcj_obtener_ga_id();
 
 // Inyectar Google Analytics en el <head> si está configurado.
-if ( ! empty( $ga_id ) && preg_match( '/^G-[A-Z0-9]+$/', $ga_id ) ) {
+if ( ! empty( $ga_id ) && preg_match( '/^(G|GT|GTM|AW|DC)-[A-Z0-9]+$/i', $ga_id ) ) {
 	$gtag_script = sprintf(
 		"\n<!-- Google Analytics -->\n<script async src=\"https://www.googletagmanager.com/gtag/js?id=%s\"></script>\n<script>\nwindow.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());\ngtag('config', '%s');\n</script>\n",
 		esc_attr( $ga_id ),

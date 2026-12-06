@@ -165,6 +165,103 @@ function dcj_excluir_desvelo( $query ) {
 add_action( 'pre_get_posts', 'dcj_excluir_desvelo' );
 
 /**
+ * Obtiene el ID de Google Analytics/Tag Manager para Desvelo.
+ * 
+ * Orden de prioridad:
+ * 1. Constante DCJ_GA_ID (variable de entorno)
+ * 2. Opción dcj_ga_id (configuración manual)
+ * 3. ID detectado del sitio (Site Kit, otros plugins, wp_head)
+ * 4. ID por defecto: GT-K4TL9JKM
+ *
+ * @return string ID de GA/GTM o cadena vacía.
+ */
+function dcj_obtener_ga_id() {
+	// 1. Constante DCJ_GA_ID.
+	if ( defined( 'DCJ_GA_ID' ) && ! empty( DCJ_GA_ID ) ) {
+		return DCJ_GA_ID;
+	}
+	
+	// 2. Opción dcj_ga_id.
+	$opcion = get_option( 'dcj_ga_id', '' );
+	if ( ! empty( $opcion ) ) {
+		return $opcion;
+	}
+	
+	// 3. Intentar detectar del sitio.
+	$detectado = dcj_detectar_ga_id_del_sitio();
+	if ( ! empty( $detectado ) ) {
+		return $detectado;
+	}
+	
+	// 4. ID por defecto (el que ya usa el sitio).
+	return 'GT-K4TL9JKM';
+}
+
+/**
+ * Intenta detectar el ID de GA/GTM que ya usa el sitio.
+ * Busca en opciones de Site Kit y en el HTML del home.
+ *
+ * @return string ID detectado o cadena vacía.
+ */
+function dcj_detectar_ga_id_del_sitio() {
+	// Intentar detectar de Google Site Kit.
+	$site_kit = get_option( 'googlesitekit_analytics_settings', array() );
+	if ( ! empty( $site_kit['propertyID'] ) ) {
+		return $site_kit['propertyID'];
+	}
+	if ( ! empty( $site_kit['measurementID'] ) ) {
+		return $site_kit['measurementID'];
+	}
+	
+	// Intentar detectar de otras opciones comunes.
+	$opciones_comunes = array(
+		'googlesitekit-analytics-settings',
+		'google_analytics_id',
+		'ga_property_id',
+		'gtm_id',
+	);
+	
+	foreach ( $opciones_comunes as $opcion ) {
+		$valor = get_option( $opcion, '' );
+		if ( ! empty( $valor ) ) {
+			// Si es un array, buscar el ID dentro.
+			if ( is_array( $valor ) ) {
+				foreach ( $valor as $key => $val ) {
+					if ( is_string( $val ) && preg_match( '/^(G|GT|GTM)-[A-Z0-9]+$/i', $val ) ) {
+						return $val;
+					}
+				}
+			} elseif ( is_string( $valor ) && preg_match( '/^(G|GT|GTM)-[A-Z0-9]+$/i', $valor ) ) {
+				return $valor;
+			}
+		}
+	}
+	
+	// Intentar capturar del HTML del home (última opción, más lenta).
+	$transient_key = 'dcj_ga_id_detectado';
+	$cached        = get_transient( $transient_key );
+	if ( false !== $cached ) {
+		return $cached;
+	}
+	
+	// Capturar el HTML del home en memoria.
+	ob_start();
+	wp_head();
+	$head_html = ob_get_clean();
+	
+	// Buscar patrones de gtag.js.
+	if ( preg_match( '/googletagmanager\.com\/gtag\/js\?id=(G[T]?M?-[A-Z0-9]+)/i', $head_html, $matches ) ) {
+		$id = $matches[1];
+		set_transient( $transient_key, $id, DAY_IN_SECONDS );
+		return $id;
+	}
+	
+	// No se encontró nada.
+	set_transient( $transient_key, '', HOUR_IN_SECONDS );
+	return '';
+}
+
+/**
  * Registra una visita al juego Desvelo.
  * Guarda un contador por día y por utm_source (o "directo").
  * No guarda IPs ni datos personales.

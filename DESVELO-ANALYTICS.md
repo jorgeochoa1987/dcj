@@ -8,7 +8,20 @@ Este documento explica cómo funciona el sistema de tracking del juego Desvelo y
 
 El juego Desvelo inyecta automáticamente el código de Google Analytics 4 en el `<head>` del HTML.
 
-**Para configurar el ID de GA4, usa una de estas opciones:**
+**🎉 Configuración automática:**
+
+El tema **detecta automáticamente** el ID de GA/GTM que ya usa devconjorge.com:
+
+1. ✅ Busca en la constante `DCJ_GA_ID` (variable de entorno)
+2. ✅ Busca en la opción `dcj_ga_id` (configuración manual)
+3. ✅ **Detecta el ID que ya usa Site Kit u otros plugins**
+4. ✅ Si no encuentra nada, usa `GT-K4TL9JKM` (el ID actual del sitio)
+
+**Resultado:** No necesitas configurar nada en Coolify, el tracking funciona de inmediato.
+
+### Configuración manual (opcional)
+
+Si quieres usar un ID diferente al del sitio, usa una de estas opciones:
 
 #### Opción A: Variable de entorno (recomendado para Coolify)
 
@@ -20,7 +33,7 @@ define( 'DCJ_GA_ID', getenv('DCJ_GA_ID') ?: '' );
 
 Luego, en Coolify, agrega la variable de entorno:
 - **Nombre**: `DCJ_GA_ID`
-- **Valor**: Tu ID de GA4 (ejemplo: `G-XXXXXXXXXX`)
+- **Valor**: Tu ID de GA4 (ejemplo: `G-XXXXXXXXXX` o `GT-XXXXXXXXX`)
 
 #### Opción B: Opción de WordPress
 
@@ -38,9 +51,18 @@ O desde WP-CLI:
 wp option update dcj_ga_id 'G-XXXXXXXXXX'
 ```
 
+### IDs soportados
+
+El tema acepta estos formatos de ID:
+- `G-XXXXXXXXXX` (Google Analytics 4)
+- `GT-XXXXXXXXXX` (Google Tag Manager)
+- `GTM-XXXXXXX` (Google Tag Manager legacy)
+- `AW-XXXXXXXXXX` (Google Ads)
+- `DC-XXXXXXXXXX` (Campaign Manager)
+
 ### Verificación
 
-Una vez configurado, visita https://devconjorge.com/desvelo/ y:
+Visita https://devconjorge.com/desvelo/ y:
 
 1. Abre las DevTools del navegador
 2. Ve a la pestaña Network
@@ -215,15 +237,22 @@ Los datos históricos permanecen en la base de datos y pueden consultarse normal
 
 ## 6. Resumen de configuración en Coolify
 
-Para que todo funcione, agrega estas **variables de entorno opcionales** en Coolify:
+### Variables de entorno opcionales
 
 | Variable | Requerido | Ejemplo | Descripción |
 |----------|-----------|---------|-------------|
-| `DCJ_GA_ID` | Opcional | `G-XXXXXXXXXX` | ID de Google Analytics 4 |
-| `DCJ_STATS_TOKEN` | Opcional | `a1b2c3d4e5f6...` | Token para consultar estadísticas |
+| `DCJ_GA_ID` | ❌ Opcional | `G-XXXXXXXXXX` o `GT-XXXXXXXXX` | ID personalizado de Google Analytics 4 o Tag Manager |
+| `DCJ_STATS_TOKEN` | ❌ Opcional | `a1b2c3d4e5f6...` | Token para consultar estadísticas |
 
-**Si no configuras estas variables:**
-- Sin `DCJ_GA_ID`: El juego funciona pero no envía datos a GA4
-- Sin `DCJ_STATS_TOKEN`: Solo los administradores de WordPress pueden consultar las estadísticas
+### Comportamiento sin configuración
+
+**Sin `DCJ_GA_ID`:**
+- ✅ El tema **detecta automáticamente** el ID que ya usa el sitio
+- ✅ Si no lo encuentra, usa `GT-K4TL9JKM` (ID actual de devconjorge.com)
+- ✅ El tracking con GA funciona sin configurar nada
+
+**Sin `DCJ_STATS_TOKEN`:**
+- ✅ Los administradores de WordPress pueden consultar las estadísticas
+- ❌ Los scripts externos no pueden acceder sin el token
 
 **El contador del servidor funciona siempre**, sin necesidad de configuración adicional.
