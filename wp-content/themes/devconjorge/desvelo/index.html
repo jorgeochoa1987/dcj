@@ -453,6 +453,78 @@ button.secreto.sel{background:#ff2a3a;color:#fff}
 @keyframes fundido{40%{opacity:.35}100%{opacity:0}}
 @keyframes fundidoF{35%{opacity:1}60%{opacity:1}100%{opacity:0}}
 #app.quieto #fundido.on{animation-duration:.2s}
+
+/* consola del deploy (sencilla, para niños) */
+#ritmo{left:auto;right:2%;top:24%;bottom:12%;width:60%;background:#0a0f0cee;box-shadow:0 0 0 3px #2ea043,0 0 26px #2ea04366;font-family:ui-monospace,Menlo,Consolas,monospace}
+#ritmo .cab{color:#7ee787;background:#0f1f14;font-size:calc(var(--u)*1.5)}
+#ritmo .sub{color:#9fbfa8;text-align:center;font-size:calc(var(--u)*1.05);padding:2px 4px 4px;font-family:system-ui,sans-serif}
+#consola{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:calc(var(--u)*.5);padding:calc(var(--u)*.7);overflow:hidden}
+#consola .ln{position:relative;border-radius:10px;padding:calc(var(--u)*.55) calc(var(--u)*.7);font-size:calc(var(--u)*1.25);font-weight:700;display:flex;align-items:center;gap:6px;animation:lnIn .25s ease-out}
+#consola .ln span{flex:1;min-width:0}
+#consola .okl{color:#7ee787aa;padding-top:2px;padding-bottom:2px;font-weight:500}
+#consola .err{background:#3a1116;color:#ffb3bd;box-shadow:inset 0 0 0 2px #ff5a6b;padding-bottom:calc(var(--u)*1)}
+#consola .err button{border:0;border-radius:10px;background:#ffd36b;color:#1d1d2b;font:900 calc(var(--u)*1.3) system-ui,sans-serif;padding:calc(var(--u)*.6) calc(var(--u)*.8);box-shadow:0 3px 0 #b8860b;cursor:pointer;touch-action:manipulation;animation:fixBtn .8s infinite}
+#consola .err button:active{transform:translateY(2px);box-shadow:0 1px 0 #b8860b}
+#consola .vida{position:absolute;left:8px;right:8px;bottom:4px;height:4px;border-radius:3px;background:#ffffff22;overflow:hidden}
+#consola .vida b{display:block;height:100%;width:100%;background:#5cd38a}
+#consola .fix{background:#10301b;color:#7ee787;box-shadow:inset 0 0 0 2px #2ea043}
+#consola .roto{background:#2a0d10;color:#ff5a6b;opacity:.8}
+@keyframes lnIn{from{opacity:0;transform:translateY(8px)}}
+@keyframes fixBtn{50%{transform:scale(1.07)}}
+/* panel que se abre al tocar (nevera, libro) */
+#panel{position:absolute;left:4%;right:4%;top:20%;z-index:8;background:linear-gradient(#20244aee,#151838f2);border-radius:20px;box-shadow:0 0 0 3px #ffffff22,0 12px 40px #000a;padding:calc(var(--u)*1.1);display:flex;flex-direction:column;gap:calc(var(--u)*.9)}
+#panel.abre{animation:panelIn .32s cubic-bezier(.2,1.4,.4,1)}
+@keyframes panelIn{from{transform:scale(.6) translateY(30px);opacity:0}}
+#panel .pcab{display:flex;align-items:center;gap:8px}
+#panel .pcab b{font-size:calc(var(--u)*2.1);font-weight:900}
+#panel .pcab small{flex:1;color:#ffd36b;font-weight:800;font-size:calc(var(--u)*1.35)}
+#panelCerrar{border:0;border-radius:50%;width:calc(var(--u)*3.4);height:calc(var(--u)*3.4);background:#2a2d55;color:#fff;font-size:calc(var(--u)*1.5);cursor:pointer}
+.ptiempo{height:calc(var(--u)*.8);border-radius:6px;background:#ffffff1a;overflow:hidden}
+.ptiempo i{display:block;height:100%;width:100%;background:#5cd38a;transition:background .3s}
+#panel.p-nevera{background:linear-gradient(#e9f3ff,#cfe2f5);color:#1d1d2b;box-shadow:0 0 0 4px #9fc3e6,0 0 40px #fff7d688,0 12px 40px #000a}
+#panel.p-nevera .pcab small{color:#c0392b}
+#panel.p-nevera .ptiempo{background:#00000018}
+.estante{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*.9)}
+.estante .item{border:0;border-radius:16px;background:#fff;box-shadow:0 5px 0 #9fb3c8,0 0 0 2px #dbe7f3;padding:calc(var(--u)*.8) 4px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;touch-action:manipulation;color:#1d1d2b;font:inherit;animation:itemIn .45s cubic-bezier(.2,1.5,.4,1) var(--d) both}
+.estante .item em{font-style:normal;font-size:calc(var(--u)*5);line-height:1.1;animation:flota 1.6s ease-in-out var(--f) infinite;filter:drop-shadow(0 6px 4px #0003)}
+.estante .item b{font-size:calc(var(--u)*1.6);font-weight:900}
+.estante .item small i{font-style:normal;font-weight:800;font-size:calc(var(--u)*1.2);margin:0 3px}
+.estante .item small i.b{color:#1f9d55}.estante .item small i.m{color:#d63a4a}
+.estante .item:active{transform:translateY(3px);box-shadow:0 2px 0 #9fb3c8}
+.estante .item.elegido{animation:elegido .55s forwards}
+.estante .item.apaga{opacity:.25;transform:scale(.92);transition:.25s}
+@keyframes itemIn{from{opacity:0;transform:translateY(40px) scale(.5) rotate(-8deg)}}
+@keyframes flota{50%{transform:translateY(-8px) rotate(4deg)}}
+@keyframes elegido{40%{transform:scale(1.15)}100%{transform:scale(.2) translateY(-120px);opacity:0}}
+#panel.p-libro{background:linear-gradient(#fffaf0,#f3e7cc);color:#3a2a1a;box-shadow:0 0 0 4px #c9a66b,0 12px 40px #000a}
+#panel.p-libro .pcab small{color:#8a4fd6}
+#panel.p-libro .ptiempo{background:#00000018}
+.pagina{font:700 calc(var(--u)*1.9)/1.55 Georgia,'Times New Roman',serif;text-align:center;padding:calc(var(--u)*.4)}
+.pagina span{display:inline-block;padding:0 3px;border-radius:8px;cursor:pointer;touch-action:manipulation}
+.pagina span.brilla{background:#ffd36b;box-shadow:0 0 0 3px #ffb300,0 0 16px #ffd36b;animation:brilla .7s ease-in-out infinite;color:#1d1d2b}
+.pagina span.ok{background:#bdf0c9;color:#1f6b3a}
+.pagina span.nope{animation:nope .3s}
+@keyframes brilla{50%{transform:scale(1.12)}}
+@keyframes nope{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.leidas{text-align:center;font-size:calc(var(--u)*2.4);letter-spacing:6px}
+.leidas i{font-style:normal;filter:grayscale(1);opacity:.35;transition:.2s}
+.leidas i.on{filter:none;opacity:1;transform:scale(1.2);display:inline-block}
+
+#ritmo{position:absolute}
+#consola{opacity:.75}
+#bugs{position:absolute;left:0;right:0;top:calc(var(--u)*5.2);bottom:0;pointer-events:none}
+#bugs .bug{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;border:0;background:none;cursor:pointer;touch-action:manipulation;width:calc(var(--u)*8.2);height:calc(var(--u)*8.2);display:flex;flex-direction:column;align-items:center;justify-content:center;animation:bugIn .3s cubic-bezier(.2,1.6,.4,1)}
+#bugs .bug .anillo{position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--c,#5cd38a) var(--p,360deg),#ffffff18 0);-webkit-mask:radial-gradient(circle,transparent 58%,#000 60%);mask:radial-gradient(circle,transparent 58%,#000 60%)}
+#bugs .bug::before{content:'';position:absolute;inset:9%;border-radius:50%;background:#3a1116;box-shadow:inset 0 0 0 2px #ff5a6b,0 0 18px #ff5a6b88}
+#bugs .bug em{position:relative;font-style:normal;font-size:calc(var(--u)*3.6);line-height:1;animation:bugMueve .5s ease-in-out infinite alternate}
+#bugs .bug small{position:relative;font:800 calc(var(--u)*.95)/1.1 system-ui,sans-serif;color:#ffd1d7;text-align:center;max-width:90%}
+#bugs .bug:active{transform:translate(-50%,-50%) scale(.9)}
+#bugs .bug.ok{animation:bugOk .35s forwards}#bugs .bug.ok::before{background:#10301b;box-shadow:inset 0 0 0 2px #2ea043}
+#bugs .bug.mal{animation:bugMal .45s forwards}
+@keyframes bugIn{from{transform:translate(-50%,-50%) scale(0) rotate(-30deg)}}
+@keyframes bugMueve{from{transform:rotate(-10deg) translateX(-2px)}to{transform:rotate(10deg) translateX(2px)}}
+@keyframes bugOk{to{transform:translate(-50%,-50%) scale(1.4);opacity:0}}
+@keyframes bugMal{50%{transform:translate(-50%,-50%) scale(1.25)}to{opacity:0}}
 </style>
 </head>
 <body>
@@ -506,9 +578,11 @@ button.secreto.sel{background:#ff2a3a;color:#fff}
     <div id="ayuda">Toca los objetos para usarlos</div>
     <div id="deployBar" class="hide"><div class="top"><b>🚨 PRODUCCIÓN CAÍDA</b><span class="t"></span></div><div class="pasos"><span>Build</span><span>Tests</span><span>Base de datos</span><span>Release</span></div><div class="pb"><i></i><span class="pct"></span></div><div class="aviso"></div></div>
     <div id="plat" class="hide"><canvas id="platCanvas" width="192" height="108"></canvas><span class="tip">Toca para saltar · 2 toques = doble salto</span></div>
-    <div id="ritmo" class="hide"><div class="cab">⌨️ Toca cada nota en la línea</div>
-      <div id="ritmoPista"><div class="carril" data-c="0"><b>A</b></div><div class="carril" data-c="1"><b>S</b></div><div class="carril" data-c="2"><b>D</b></div><div class="linea"></div></div>
+    <div id="ritmo" class="hide"><div class="cab">💻 Consola de producción</div><div class="sub">Toca los bichos 🐛 antes de que se acabe su anillo</div>
+      <div id="consola"></div><div id="bugs"></div>
       <div id="ritmoTxt"></div></div>
+    <div id="panel" class="hide"><div class="pcab"><b id="panelTit"></b><small id="panelSub"></small><button id="panelCerrar">✕</button></div>
+      <div id="panelCuerpo"></div><div class="ptiempo"><i id="panelBar"></i></div></div>
     <button id="btnBano" class="hide">🚽 Ir al baño</button>
     <div id="fundido"></div><div id="flash"></div>
   </div>
@@ -55685,11 +55759,25 @@ const CONFIG = {
                      leer:        { efecto: { sueno: 4, cafeina: -8, animo: 6 }, paginas: 3 },
                    } },
     nevera:      { nombre: 'Nevera',      icono: '🧊', espera: 40, efecto: {}, anim: 1.8 },
+    libro:       { nombre: 'Leer',        icono: '📖', espera: 22, efecto: {} },
     sentarse:    { nombre: 'Sentarse',    icono: '🪑', espera: 0, efecto: {} },
     acostarse:   { nombre: 'Acostarse',   icono: '🛏️', espera: 0, efecto: {} },
   },
   // NEVERA: cada vez sale algo distinto
   nevera: {
+    abiertaSeg: 8, opciones: 4, esperaSinElegir: 6,   // panel: 4 cosas al azar, 8 s para elegir (el juego va lento mientras)
+    items: [
+      { emoji: '🧃', nombre: 'Jugo',     efecto: { hidratacion: 18, animo: 5 } },
+      { emoji: '🧀', nombre: 'Quesito',  efecto: { animo: 8, sueno: -4 } },
+      { emoji: '🍕', nombre: 'Pizza',    efecto: { animo: 16, sueno: 5 } },
+      { emoji: '🥛', nombre: 'Leche',    efecto: { sueno: -6, hidratacion: 14 } },
+      { emoji: '🍫', nombre: 'Chocolate', efecto: { animo: 10, sueno: -5, cafeina: 5 } },
+      { emoji: '🍎', nombre: 'Manzana',  efecto: { sueno: -7, hidratacion: 6 } },
+      { emoji: '🍦', nombre: 'Helado',   efecto: { animo: 14, hidratacion: -4 } },
+      { emoji: '🥤', nombre: 'Gaseosa',  efecto: { sueno: -10, cafeina: 15, hidratacion: 6 } },
+      { emoji: '🥪', nombre: 'Sándwich', efecto: { animo: 12, sueno: 3 } },
+      { emoji: '🍓', nombre: 'Yogur',    efecto: { sueno: -4, animo: 6, hidratacion: 4 } },
+    ],
     sorpresas: [
       { txt: '🥛 Leche fría', efecto: { sueno: -6, hidratacion: 14 }, peso: 3 },
       { txt: '🍕 Pizza de ayer', efecto: { animo: 16, sueno: 5 }, peso: 2 },
@@ -55715,6 +55803,9 @@ const CONFIG = {
       },
     },
   },
+  // LIBRO (área de estudio): toca las palabras ⭐ una tras otra
+  lectura: { seg: 8, palabras: 3, porPalabra: 1.5, bono: 2, conc: 6, animo: 5 },
+  panelLento: 0.35,   // mientras un panel está abierto, el juego corre al 35%
   // CAMA: estados mientras estás en la cama
   cama: {
     sentado:  { multSueno: 1.3, animoSeg: 0.35 },
@@ -55741,9 +55832,11 @@ const CONFIG = {
       examen:  { nombre: 'Examen a las 7 am', area: 'estudio', duracion: 120, multSueno: 1.15, bloqueaTV: true,
                  regla: 'Sueño x1.15 por los nervios. Lee 8 páginas para la medalla.', medallaPaginas: 8 },
       deploy:  { nombre: '🚨 Deploy a producción', area: 'internet', duracion: 90, multSueno: 0.85, bajaCafeina: 0.05, llamarAnimo: 25,
-                 regla: 'Producción está caída. Escribe el código: toca cada nota cuando llegue a la línea. Cada acierto avanza el deploy.',
+                 regla: 'Producción está caída. Toca cada bicho 🐛 que salga en la consola antes de que se acabe su anillo. Cada arreglo avanza el deploy.',
                  // minijuego de ritmo: linea = dónde se toca (0 arriba, 1 abajo); ventana = margen para acertar (crece con la atención)
-                 ritmo: { linea: 0.86, ventana: 0.09, caidaSeg: 2.2, cadaSeg: [0.55, 0.95], porAcierto: 3, porFallo: 2, bugCada: 3, bugAnimo: -6 },
+                 ritmo: { linea: 0.86, ventana: 0.09, caidaSeg: 2.2, cadaSeg: [0.55, 0.95], porAcierto: 3, porFallo: 2, bugCada: 3, bugAnimo: -6 },   // (viejo, ya no se usa)
+                 // consola: sale un error cada cadaSeg; tienes vidaSeg (más con buena atención) para tocar 🔧; cada arreglo suma porArreglo %
+                 consola: { cadaSeg: [1.3, 2.3], probError: 0.75, max: 3, vidaSeg: 4.2, porArreglo: 9, porFallo: 4, bugCada: 2, bugAnimo: -6 },
                  medallaPrecision: 0.8, rollback: { animo: -15, sueno: 10 } },
       maraton: { nombre: 'Maratón de serie', area: 'tv', duracion: 150, multSueno: 1.3, animoNoBaja: true, esperaCrispetas: 18,
                  regla: 'El sofá da sueño (x1.3), pero el ánimo no baja.', medallaSuenoMenorA: 70 },
@@ -55939,7 +56032,7 @@ let nivelSel = 0;
 /* ---------- sonido ---------- */
 let AC = null, NOISE = null;
 function ctx() {
-  if (!CONFIG.sonido) return null;
+  if (!CONFIG.sonido || (typeof M !== 'undefined' && M.muteSDK)) return null;
   try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); return AC; } catch (e) { return null; }
 }
 /* ---------- AJUSTES (se guardan en el navegador) ---------- */
@@ -55954,7 +56047,7 @@ const ACORDES = [[57, 60, 64, 67], [53, 57, 60, 64], [48, 52, 55, 59], [55, 59, 
 const hz = n => 440 * Math.pow(2, (n - 69) / 12);
 function notaMus(f, dur, tipo, vol, t) { const A = AC; const o = A.createOscillator(), g = A.createGain(); o.type = tipo; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.04); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g).connect(salidaMus()); o.start(t); o.stop(t + dur + 0.05); }
 function musicaUpdate() {
-  if (!AC || !CONFIG.sonido || AJ.musica <= 0 || !S || S.fin || M.pausa || document.hidden) return;
+  if (!AC || !CONFIG.sonido || M.muteSDK || AJ.musica <= 0 || !S || S.fin || M.pausa || document.hidden) return;
   const sueno = S.bars.sueno, meta = sueno > 70 ? 72 + (sueno - 70) * 1.3 : 72;
   MUS.bpm += (meta - MUS.bpm) * 0.05;
   const negra = 60 / MUS.bpm / 2;   // corcheas
@@ -56172,6 +56265,7 @@ function descarga() {
 /* ---------- áreas ---------- */
 function irArea(a, forzado = false) {
   if (!S || S.fin || a === S.area) return false;
+  if (M.panel) panelCerrar('x');
   if (!forzado) {
     if (S.evento) { toast('Termina el evento primero'); return false; }
     if (S.cambio > 0) return false;
@@ -56277,6 +56371,8 @@ function usarAccion(id, btn) {
     if (st === 'bloq') toast(`Se desbloquea en el nivel ${CONFIG.desbloqueo[id]}`);
     sfx(140, 0.07, 'square', 0.06); vib(15); return;
   }
+  if (id === 'nevera' && !M.sinDOM) return abrirNevera();
+  if (id === 'libro') { if (!M.sinDOM) return abrirLibro(); S.progreso.estudio += 3; ponerEspera(id); contar(id); return; }
   if (id === 'celular') {
     if (CONFIG.SUPUESTOS.celularElige) { $('phoneMenu').classList.remove('hide'); animar('celularMira', 999); sonar('celular'); return; }
     const ops = Object.keys(a.opciones);
@@ -57601,6 +57697,7 @@ const burbujas = [0, 1, 2, 3, 4].map(() => { const s = new THREE.Sprite(new THRE
 const K_ = '#1d1d2b';
 const svgI = (body) => `<svg class="ico" viewBox="0 0 32 32" fill="none" stroke="${K_}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
 const ICONOS = {
+  libro: svgI(`<path d="M4 8c4-2 8-2 12 1v17c-4-3-8-3-12-1z" fill="#fbf7ee"/><path d="M28 8c-4-2-8-2-12 1v17c4-3 8-3 12-1z" fill="#e9e0ff"/><path d="M7 12h6M7 16h6M19 12h6M19 16h6" stroke-width="1.6"/><path d="M24 3l1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L21 5.3l2-.3z" fill="#ffd36b" stroke-width="1"/>`),
   cafe: svgI(`<path d="M9 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4" stroke-width="1.8"/><path d="M6 11h17v9a6 6 0 0 1-6 6h-5a6 6 0 0 1-6-6z" fill="#fbf7ee"/><path d="M6 15h17" stroke="#ff5a6b" stroke-width="3"/><path d="M23 13h2a3 3 0 0 1 0 6h-2" fill="none"/><path d="M4 28h21"/>`),
   agua: svgI(`<path d="M16 4c5 7 9 11 9 16a9 9 0 0 1-18 0c0-5 4-9 9-16z" fill="#4fb6e8"/><path d="M12 20a4 4 0 0 0 3 4" stroke="#fff" stroke-width="2"/>`),
   energizante: svgI(`<rect x="9" y="5" width="14" height="23" rx="3" fill="#2f6fe0"/><path d="M9 9h14M9 24h14"/><path d="M17 11l-4 6h4l-2 5 5-7h-4l2-4z" fill="#ffd36b" stroke-width="1.4"/>`),
@@ -57620,7 +57717,7 @@ const ICONOS = {
 };
 const icoDe = id => ICONOS[id] || (CONFIG.acciones[id] ? CONFIG.acciones[id].icono : '');
 const HS = {}; const botones = HS;
-const ORDEN_HS = ['cafe', 'agua', 'energizante', 'dulce', 'musica', 'telefono', 'crispetas', 'canal', 'nevera', 'sentarse', 'acostarse'];
+const ORDEN_HS = ['cafe', 'agua', 'energizante', 'dulce', 'musica', 'telefono', 'crispetas', 'canal', 'nevera', 'libro', 'sentarse', 'acostarse'];
 const HS_ICONO = { telefono: '📱' };
 (function crearPuntos() {
   const sc = $('scene');
@@ -57672,7 +57769,7 @@ function estadoTelefono() {
   return 'cd';
 }
 const OBJ_POS = {
-  estudio:  { dulce: [-1.0, 1.02, 0.92], telefono: [-0.5, 1.02, 0.98], energizante: [0.42, 1.02, 0.95], cafe: [0.8, 1.02, 0.5], agua: [1.05, 1.02, 0.88], musica: [1.0, 1.02, 0.18] },
+  estudio:  { libro: [0.1, 1.05, 0.72], dulce: [-1.0, 1.02, 0.92], telefono: [-0.5, 1.02, 0.98], energizante: [0.42, 1.02, 0.95], cafe: [0.8, 1.02, 0.5], agua: [1.05, 1.02, 0.88], musica: [1.0, 1.02, 0.18] },
   internet: { cafe: [-0.8, 1.02, 0.55], dulce: [-1.02, 1.02, 0.95], agua: [-0.48, 1.02, 0.95], musica: [-0.25, 1.02, 0.3], telefono: [0.12, 1.02, 0.98], energizante: [0.95, 1.02, 0.95] },
   cama:     { sentarse: [0.35, 0.62, -0.05], acostarse: [-0.45, 0.66, -0.6], cafe: [1.15, 0.5, -0.95], agua: [1.4, 0.5, -0.9], telefono: [0.95, 0.5, -0.8] },
   cocina:   { nevera: [-1.75, 1.05, -0.05], cafe: [-0.5, 0.98, 1.1], agua: [-0.05, 0.98, 1.25], dulce: [0.45, 0.98, 1.05], telefono: [0.95, 0.98, 1.3] },
@@ -57699,12 +57796,12 @@ for (const a in OBJ_POS) {
   for (const id in OBJ_POS[a]) {
     const [x, y, z] = OBJ_POS[a][id]; let o;
     if (id === 'cafe') { o = g.userData.taza; }
-    else if (id === 'nevera' || id === 'sentarse' || id === 'acostarse') { o = new THREE.Object3D(); g.add(o); }
+    else if (id === 'nevera' || id === 'libro' || id === 'sentarse' || id === 'acostarse') { o = new THREE.Object3D(); g.add(o); }
     else if (id === 'crispetas') o = g.userData.bol;
     else if (id === 'musica' && g.userData.parlante) o = g.userData.parlante;
     else { o = crearObjeto(id); g.add(o); }
     if (id !== 'musica' || !g.userData.parlante) o.position.set(x, y, z);
-    o.userData.alto = { cafe: 0.42, agua: 0.42, energizante: 0.38, dulce: 0.2, telefono: 0.12, crispetas: 0.4, canal: 0.12, musica: 0.42, nevera: 0, sentarse: 0.05, acostarse: 0.1 }[id];
+    o.userData.alto = { cafe: 0.42, agua: 0.42, energizante: 0.38, dulce: 0.2, telefono: 0.12, crispetas: 0.4, canal: 0.12, musica: 0.42, nevera: 0, libro: 0.05, sentarse: 0.05, acostarse: 0.1 }[id];
     g.userData.obj[id] = o;
   }
 }
@@ -58341,7 +58438,7 @@ function extras3d(dt) {
   decorAnim(M.t);
   pj.visible = true;
   // nevera: la puerta se abre durante la animación
-  const ck = AREA_G.cocina.userData, abierta = S.anim && S.anim.tipo === 'nevera' && S.area === 'cocina' ? Math.sin(Math.min(1, S.anim.t / S.anim.dur) * Math.PI) : 0;
+  const ck = AREA_G.cocina.userData, abierta = M.panel && M.panel.tipo === 'nevera' ? Math.min(1, (M.panel.total - M.panel.t) * 3) : S.anim && S.anim.tipo === 'nevera' && S.area === 'cocina' ? Math.sin(Math.min(1, S.anim.t / S.anim.dur) * Math.PI) * (S.anim.dur <= 1.01 ? 0.6 : 1) : 0;
   ck.puertaN.rotation.y = -abierta * 1.6; ck.luzN.intensity = abierta * 2.4;
   // parque: luciérnagas y poste que titila
   const pk = AREA_G.parque.userData;
@@ -58427,78 +58524,176 @@ function deploy3d(t) {
   sirena.userData.roja.intensity = 1.2 + Math.sin(t * 14) * 0.9;
 }
 
-/* ---------- minijuego del código: notas que bajan por 3 carriles (estilo ritmo) ---------- */
-const TOKENS = ['{ }', ';', 'if', '=>', 'fn', '[ ]', '++', '&&', 'let', '( )', 'git', 'npm'];
-const RITMO_COL = ['#ff5a6b', '#ffd36b', '#4fb6e8'];
-document.querySelectorAll('#ritmo .carril').forEach(c => c.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); ritmoTocar(+c.dataset.c); }));
-function ritmoAbrir() {
-  const R = $('ritmo'); R.classList.remove('hide');
-  R.querySelectorAll('.nota').forEach(n => n.remove());
+/* ---------- PANELES QUE SE ABREN AL TOCAR (nevera, libro): el juego va más lento mientras eliges ---------- */
+Object.assign(EN, {
+  'Nevera': 'Fridge', 'Elige algo': 'Pick something', '🚪 Se cerró la nevera': '🚪 The fridge closed', 'Jugo': 'Juice', 'Quesito': 'Cheese', 'Pizza': 'Pizza', 'Leche': 'Milk', 'Chocolate': 'Chocolate',
+  'Manzana': 'Apple', 'Helado': 'Ice cream', 'Gaseosa': 'Soda', 'Yogur': 'Yogurt', 'Sándwich': 'Sandwich', 'Leer': 'Read', 'Informe': 'Report', 'Toca las palabras ⭐': 'Tap the ⭐ words',
+  '📖 ¡Capítulo leído!': '📖 Chapter done!', '📖 Cerraste el libro': '📖 You closed the book', 'Páginas': 'Pages', 'Arreglar': 'Fix', '¡Arreglado!': 'Fixed!', 'Se rompió': 'It broke',
+  '💻 Consola de producción': '💻 Production console', 'Toca 🔧 antes de que se acabe la barra': 'Tap 🔧 before the bar runs out', 'Toca los bichos 🐛 antes de que se acabe su anillo': 'Tap the bugs 🐛 before their ring runs out', '¡Uy!': 'Oops!',
+  '🐛 Bug en el login': '🐛 Login bug', '🔥 Servidor caliente': '🔥 Server too hot', '🔌 Cable suelto': '🔌 Loose cable', '🧩 Falta una pieza': '🧩 Missing piece', '💾 Disco lleno': '💾 Disk full', '🪲 Servidor caliente': '🪲 Server too hot', '🐞 Cable suelto': '🐞 Loose cable', '🐛 Falta una pieza': '🐛 Missing piece', '🪳 Disco lleno': '🪳 Disk full', '🐞 Puerta abierta': '🐞 Door left open', '🪲 Paquete roto': '🪲 Broken package',
+  '🐌 Página lenta': '🐌 Slow page', '🔒 Puerta abierta': '🔒 Door left open', '📦 Paquete roto': '📦 Broken package', '✓ compilando…': '✓ building…', '✓ pruebas ok': '✓ tests ok',
+  '✓ subiendo archivos': '✓ uploading files', '✓ servidor listo': '✓ server ready', '✓ revisando código': '✓ checking code',
+  'Producción está caída. En la consola, toca 🔧 en cada error antes de que se acabe su barra. Cada arreglo avanza el deploy.': 'Production is down. In the console, tap 🔧 on each error before its bar runs out. Every fix moves the deploy forward.', 'Producción está caída. Toca cada bicho 🐛 que salga en la consola antes de que se acabe su anillo. Cada arreglo avanza el deploy.': 'Production is down. Tap every bug 🐛 that pops up in the console before its ring runs out. Every fix moves the deploy forward.',
+  '¡Elegiste!': 'Nice pick!', 'Lee 📖': 'Read 📖',
+});
+const ICO_BAR = { sueno: '💤', cafeina: '☕', hidratacion: '💧', animo: '🙂' };
+function chipsEfecto(ef) { return Object.keys(ef).filter(k => ef[k]).map(k => { const v = ef[k], bueno = k === 'sueno' ? v < 0 : k === 'cafeina' ? true : v > 0; return `<i class="${bueno ? 'b' : 'm'}">${v > 0 ? '+' : '−'}${Math.abs(v)}${ICO_BAR[k]}</i>`; }).join(''); }
+function panelAbrir(tipo, titulo, sub, html, seg, alCerrar) {
+  M.panel = { tipo, t: seg, total: seg, alCerrar }; const P = $('panel');
+  $('panelTit').textContent = titulo; $('panelSub').textContent = sub; $('panelCuerpo').innerHTML = html;
+  P.className = 'p-' + tipo; void P.offsetWidth; P.classList.add('abre');
+  $('coach').classList.add('hide');
 }
-function ritmoCerrar() { const R = $('ritmo'); R.classList.add('hide'); R.querySelectorAll('.nota').forEach(n => n.remove()); M.excluir = null; }
-function ritmoNota(d) {
-  const RC = CONFIG.eventos.lista.deploy.ritmo, carril = Math.floor(Math.random() * 3);
-  const n = { carril, y: 0, el: null, tok: TOKENS[Math.floor(Math.random() * TOKENS.length)] };
-  if (!M.sinDOM) { const el = document.createElement('div'); el.className = 'nota'; el.textContent = n.tok; el.style.left = (carril * 33.33 + 3) + '%'; el.style.setProperty('--c', RITMO_COL[carril]); $('ritmoPista').appendChild(el); n.el = el; }
-  d.notas.push(n);
+function panelCerrar(motivo) {
+  const p = M.panel; if (!p) return; M.panel = null;
+  const P = $('panel'); P.classList.add('hide'); P.classList.remove('abre');
+  if (p.alCerrar) p.alCerrar(motivo);
 }
-function ritmoVentana() { const RC = CONFIG.eventos.lista.deploy.ritmo; return RC.ventana * (0.6 + 0.6 * S.conc / 100); }   // con más atención, más fácil acertar
-function ritmoTocar(carril) {
-  const d = S && S.deploy; if (!d || S.fin) return;
-  const RC = CONFIG.eventos.lista.deploy.ritmo, v = ritmoVentana();
-  let mejor = null, dist = 9;
-  for (const n of d.notas) if (n.carril === carril && !n.fuera) { const dd = Math.abs(n.y - RC.linea); if (dd < dist) { dist = dd; mejor = n; } }
-  const lane = M.sinDOM ? null : $('ritmo').querySelectorAll('.carril')[carril];
-  if (mejor && dist <= v) {
-    mejor.fuera = true; if (mejor.el) { mejor.el.classList.add('ok'); setTimeout(() => mejor.el.remove(), 200); }
-    d.combo++; d.aciertos++;
-    const perfecto = dist <= v * 0.4;
-    d.prog = Math.min(100, d.prog + RC.porAcierto * (perfecto ? 1.3 : 1) * (1 + Math.min(d.combo, 20) * 0.02));
-    if (!M.sinDOM) { ritmoTexto(perfecto ? '¡Perfecto!' : '¡Bien!', perfecto ? '#7ee787' : '#ffd36b'); lane.classList.remove('hit'); void lane.offsetWidth; lane.classList.add('hit'); }
-    sfx([523, 659, 784][carril] * (perfecto ? 2 : 1), 0.07, 'triangle', 0.07); vib(8);
-  } else ritmoFallo(lane);
+function panelUpdate(dt) {
+  const p = M.panel; if (!p) return;
+  if (!S || S.fin) return panelCerrar('fin');
+  if (p.cerrando) { p.cerrando -= dt; if (p.cerrando <= 0) panelCerrar('listo'); return; }
+  p.t -= dt; const f = Math.max(0, p.t / p.total);
+  const b = $('panelBar'); b.style.width = (f * 100) + '%'; b.style.background = f > 0.5 ? '#5cd38a' : f > 0.25 ? '#ffd36b' : '#ff5a6b';
+  if (p.tick) p.tick(dt);
+  if (p.t <= 0) panelCerrar('tiempo');
 }
-function ritmoFallo(lane) {
-  const d = S.deploy, RC = CONFIG.eventos.lista.deploy.ritmo;
-  d.combo = 0; d.fallos++; d.seguidos++;
-  d.prog = Math.max(0, d.prog - RC.porFallo);
-  if (lane) { lane.classList.remove('miss'); void lane.offsetWidth; lane.classList.add('miss'); }
-  if (!M.sinDOM) ritmoTexto('Error', '#ff5a6b');
+$('panelCerrar').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); panelCerrar('x'); });
+// NEVERA: se abre y salen 4 cosas flotando para elegir
+function abrirNevera() {
+  const N = CONFIG.nevera, items = N.items.slice().sort(() => Math.random() - 0.5).slice(0, N.opciones);
+  const html = `<div class="estante">${items.map((it, i) => `<button class="item" data-i="${i}" style="--d:${(i * 0.09).toFixed(2)}s;--f:${(i * 0.7).toFixed(1)}s"><em>${it.emoji}</em><b>${T(it.nombre)}</b><small>${chipsEfecto(it.efecto)}</small></button>`).join('')}</div>`;
+  animar('nevera', 999, { bueno: true }); sonar('nevera');
+  panelAbrir('nevera', `🧊 ${T('Nevera')}`, T('Elige algo'), html, N.abiertaSeg, motivo => {
+    if (S && S.anim && S.anim.tipo === 'nevera') S.anim = null;
+    if (motivo !== 'listo') { S.cd.nevera = N.esperaSinElegir; toast('🚪 Se cerró la nevera'); }
+  });
+  $('panelCuerpo').querySelectorAll('.item').forEach(b => b.addEventListener('pointerdown', e => {
+    e.preventDefault(); e.stopPropagation(); const p = M.panel; if (!p || p.cerrando) return;
+    const it = items[+b.dataset.i]; b.classList.add('elegido'); $('panelCuerpo').querySelectorAll('.item').forEach(o => { if (o !== b) o.classList.add('apaga'); });
+    aplicar({ ...it.efecto }); S.progreso.cocina++; toast(`${it.emoji} ${T(it.nombre)}`);
+    ponerEspera('nevera'); contar('nevera'); banoPorAccion('nevera'); sfx(660, 0.08, 'triangle', 0.07); sfx(990, 0.1, 'triangle', 0.06, 1, 0.08); vib(12);
+    animar('nevera', 1.0, { bueno: (it.efecto.animo || 0) >= 0 });
+    p.cerrando = 0.55;
+  }));
+}
+// LIBRO: una página con palabras; toca las que brillan ⭐ (una tras otra) antes de que se acabe el tiempo
+const TEXTOS_LEER = {
+  es: ['El gato de la luna salta sobre las estrellas y busca queso brillante antes de que salga el sol',
+       'Los planetas giran alrededor del sol como niños que bailan en una ronda muy grande',
+       'Las abejas hacen miel en panales con forma de hexágono y trabajan juntas todo el día',
+       'Un volcán dormido puede despertar cuando la roca caliente sube desde el centro de la tierra',
+       'Los pulpos tienen tres corazones y pueden cambiar de color para esconderse en el mar'],
+  en: ['The moon cat jumps over the stars looking for shiny cheese before the sun comes up',
+       'The planets spin around the sun like kids dancing in a very big circle',
+       'Bees make honey in hexagon shaped combs and work together all day long',
+       'A sleeping volcano can wake up when hot rock rises from the center of the earth',
+       'Octopuses have three hearts and can change color to hide in the sea'],
+};
+function abrirLibro() {
+  const L = CONFIG.lectura, txt = TEXTOS_LEER[LANG === 'en' ? 'en' : 'es'][Math.floor(Math.random() * 5)], pal = txt.split(' ');
+  const cand = pal.map((w, i) => i).filter(i => pal[i].length >= 4).sort(() => Math.random() - 0.5).slice(0, L.palabras);
+  const html = `<div class="pagina">${pal.map((w, i) => `<span data-i="${i}">${w}</span>`).join(' ')}</div><div class="leidas">${cand.map(() => '<i>⭐</i>').join('')}</div>`;
+  const ofi = ESCENARIO === 'oficina';
+  let hechas = 0;
+  panelAbrir('libro', ofi ? `📄 ${T('Informe')}` : `📖 ${T('Leer')}`, T('Toca las palabras ⭐'), html, L.seg, motivo => {
+    if (S && S.anim && S.anim.tipo === 'leerLibro') S.anim = null;
+    if (motivo !== 'listo' && hechas === 0) toast('📖 Cerraste el libro');
+    ponerEspera('libro'); contar('libro');
+  });
+  const spans = [...$('panelCuerpo').querySelectorAll('.pagina span')], estrellas = $('panelCuerpo').querySelectorAll('.leidas i');
+  const encender = () => { const i = cand[hechas]; if (i != null) spans[i].classList.add('brilla'); };
+  encender();
+  spans.forEach(s => s.addEventListener('pointerdown', e => {
+    e.preventDefault(); e.stopPropagation(); const p = M.panel; if (!p || p.cerrando) return;
+    if (+s.dataset.i !== cand[hechas]) { s.classList.remove('nope'); void s.offsetWidth; s.classList.add('nope'); sfx(160, 0.06, 'square', 0.04); return; }
+    s.classList.remove('brilla'); s.classList.add('ok'); estrellas[hechas].classList.add('on'); hechas++;
+    S.progreso.estudio += L.porPalabra; if (S.evento && S.evento.id === 'examen') S.paginasEvento += L.porPalabra;
+    S.conc = clamp(S.conc + L.conc); sfx(520 + hechas * 140, 0.08, 'triangle', 0.07); vib(8);
+    if (hechas >= cand.length) { S.progreso.estudio += L.bono; if (S.evento && S.evento.id === 'examen') S.paginasEvento += L.bono; aplicar({ animo: L.animo }); toast('📖 ¡Capítulo leído!'); sonar('exito'); p.cerrando = 0.7; }
+    else encender();
+  }));
+}
+
+/* ---------- DEPLOY: consola sencilla; toca 🔧 en cada error antes de que se acabe su barra ---------- */
+const ERRORES_C = ['🐛 Bug en el login', '🪲 Servidor caliente', '🐞 Cable suelto', '🐛 Falta una pieza', '🪳 Disco lleno', '🐌 Página lenta', '🐞 Puerta abierta', '🪲 Paquete roto'];
+const OK_C = ['✓ compilando…', '✓ pruebas ok', '✓ subiendo archivos', '✓ servidor listo', '✓ revisando código'];
+function ritmoAbrir() { $('ritmo').classList.remove('hide'); $('consola').innerHTML = ''; $('bugs').innerHTML = ''; }
+function ritmoCerrar() { $('ritmo').classList.add('hide'); $('consola').innerHTML = ''; $('bugs').innerHTML = ''; M.excluir = null; }
+function consolaVida() { const C = CONFIG.eventos.lista.deploy.consola; return C.vidaSeg * (0.75 + 0.5 * S.conc / 100) / Math.min(1.5, 1 + S.nivel * 0.02) / ((NIV().mods && NIV().mods.ritmoVel) || 1); }
+function consolaLog(txt, cls) {
+  if (M.sinDOM) return; const el = document.createElement('div'); el.className = 'ln ' + cls; el.innerHTML = `<span>${txt}</span>`;
+  const L = $('consola'); L.appendChild(el); while (L.children.length > 7) L.firstChild.remove();
+}
+// un bicho 🐛 aparece en un lugar libre de la consola (izquierda, derecha, arriba, abajo); tócalo antes de que se acabe su anillo
+const HUECOS_BUG = [[26, 20], [50, 16], [74, 20], [26, 46], [74, 46], [50, 42], [26, 70], [50, 68], [74, 70]];
+function consolaLinea(d, err) {
+  if (!err) { consolaLog(T(OK_C[Math.floor(Math.random() * OK_C.length)]), 'okl'); return; }
+  const usados = d.notas.filter(n => !n.fuera).map(n => n.hueco);
+  const libres = HUECOS_BUG.map((h, i) => i).filter(i => !usados.includes(i));
+  const hueco = libres[Math.floor(Math.random() * libres.length)];
+  const n = { err: true, vida: consolaVida(), total: 0, el: null, fuera: false, hueco, txt: T(ERRORES_C[Math.floor(Math.random() * ERRORES_C.length)]) }; n.total = n.vida;
+  if (!M.sinDOM) {
+    const [x, y] = HUECOS_BUG[hueco], el = document.createElement('button'); el.className = 'bug';
+    el.style.left = (x + rnd(-3, 3)) + '%'; el.style.top = (y + rnd(-3, 3)) + '%';
+    el.innerHTML = `<span class="anillo"></span><em>${n.txt.split(' ')[0]}</em><small>${n.txt.split(' ').slice(1).join(' ')}</small>`;
+    el.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); consolaArreglar(n); });
+    $('bugs').appendChild(el); n.el = el;
+  }
+  d.notas.push(n); sfx(300, 0.06, 'square', 0.04);
+}
+function consolaArreglar(n) {
+  const d = S && S.deploy; if (!d || S.fin || n.fuera) return; const C = CONFIG.eventos.lista.deploy.consola;
+  n.fuera = true; d.combo++; d.aciertos++; d.seguidos = 0;
+  d.prog = Math.min(100, d.prog + C.porArreglo * (1 + Math.min(d.combo, 10) * 0.03));
+  if (n.el) { const el = n.el; el.classList.add('ok'); el.innerHTML = '<em>✅</em>'; setTimeout(() => el.remove(), 350); }
+  consolaLog(`✅ ${n.txt}`, 'fix');
+  if (!M.sinDOM) ritmoTexto('¡Bien!', '#7ee787');
+  sfx(660, 0.07, 'triangle', 0.07); sfx(880, 0.08, 'triangle', 0.06, 1, 0.07); vib(8);
+}
+function consolaFallo(n) {
+  const d = S.deploy, C = CONFIG.eventos.lista.deploy.consola;
+  n.fuera = true; d.combo = 0; d.fallos++; d.seguidos++;
+  d.prog = Math.max(0, d.prog - C.porFallo);
+  if (n.el) { const el = n.el; el.classList.add('mal'); el.innerHTML = '<em>💥</em>'; setTimeout(() => el.remove(), 450); }
+  consolaLog(`💥 ${T('Se rompió')}: ${n.txt}`, 'roto');
+  if (!M.sinDOM) ritmoTexto('¡Uy!', '#ff5a6b');
   sfx(150, 0.12, 'square', 0.06);
-  if (d.seguidos >= RC.bugCada) { d.seguidos = 0; S.bars.animo = clamp(S.bars.animo + RC.bugAnimo); flotar('animo', RC.bugAnimo); toast('💥 ¡Bug en producción!'); sonar('falla'); vib([80, 40, 80]); }
+  if (d.seguidos >= C.bugCada) { d.seguidos = 0; S.bars.animo = clamp(S.bars.animo + C.bugAnimo); flotar('animo', C.bugAnimo); toast('💥 ¡Bug en producción!'); sonar('falla'); vib([80, 40, 80]); }
 }
-function ritmoTexto(t, c) { const el = $('ritmoTxt'); el.textContent = t + (S.deploy.combo > 2 ? ` x${S.deploy.combo}` : ''); el.style.color = c; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+function ritmoTocar() { const d = S && S.deploy; if (!d || S.fin) return; const n = d.notas.filter(x => !x.fuera).sort((a, b) => a.vida - b.vida)[0]; if (n) consolaArreglar(n); }
+function ritmoTexto(t, c) { const el = $('ritmoTxt'); el.textContent = T(t) + (S.deploy.combo > 2 ? ` x${S.deploy.combo}` : ''); el.style.color = c; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
 function ritmoUpdate(dt) {
-  const d = S.deploy, RC = CONFIG.eventos.lista.deploy.ritmo; if (!d) return;
-  const vel = 1 / (RC.caidaSeg * Math.max(0.55, 1 - S.nivel * 0.03)) * (NIV().mods && NIV().mods.ritmoVel || 1);
+  const d = S.deploy, C = CONFIG.eventos.lista.deploy.consola; if (!d) return;
   d.sigNota -= dt;
-  if (d.sigNota <= 0) { d.sigNota = rnd(RC.cadaSeg[0], RC.cadaSeg[1]) / Math.min(1.4, 1 + S.nivel * 0.025); ritmoNota(d); }
-  for (const n of d.notas) { if (n.fuera) continue; n.y += vel * dt; if (n.y > RC.linea + ritmoVentana()) { n.fuera = true; if (n.el) { n.el.classList.add('mal'); setTimeout(() => n.el.remove(), 250); } ritmoFallo(M.sinDOM ? null : $('ritmo').querySelectorAll('.carril')[n.carril]); } }
+  if (d.sigNota <= 0) {
+    d.sigNota = rnd(C.cadaSeg[0], C.cadaSeg[1]) / Math.min(1.4, 1 + S.nivel * 0.025) / ((NIV().mods && NIV().mods.ritmoVel) || 1);
+    const vivos = d.notas.filter(n => !n.fuera).length;
+    consolaLinea(d, vivos < C.max && Math.random() < C.probError);
+  }
+  for (const n of d.notas) { if (n.fuera) continue; n.vida -= dt; if (n.vida <= 0) consolaFallo(n); else if (d.auto && n.total - n.vida > 0.6) consolaArreglar(n); }
   d.notas = d.notas.filter(n => !n.fuera);
-  if (d.auto) for (const n of d.notas.slice()) if (Math.abs(n.y - RC.linea) < ritmoVentana() * 0.5) ritmoTocar(n.carril);
 }
 function ritmoHUD() {
   const d = S.deploy; if (!d) return;
-  for (const n of d.notas) if (n.el) n.el.style.top = (n.y * 100) + '%';
+  for (const n of d.notas) if (n.el && !n.fuera) { const f = Math.max(0, n.vida / n.total); n.el.style.setProperty('--p', (f * 360).toFixed(0) + 'deg'); n.el.style.setProperty('--c', f > 0.5 ? '#5cd38a' : f > 0.25 ? '#ffd36b' : '#ff5a6b'); }
   const r = $('ritmo').getBoundingClientRect(), sr = $('scene').getBoundingClientRect();
   M.excluir = { x0: r.left - sr.left, y0: r.top - sr.top, x1: r.right - sr.left, y1: r.bottom - sr.top };
 }
-addEventListener('keydown', e => {
-  const k = e.key.toLowerCase(), mapa = { a: 0, arrowleft: 0, j: 0, s: 1, arrowdown: 1, k: 1, d: 2, arrowright: 2, l: 2 };
-  if (S && S.deploy && !$('ritmo').classList.contains('hide') && k in mapa) { e.preventDefault(); ritmoTocar(mapa[k]); }
-});
+addEventListener('keydown', e => { if (S && S.deploy && !$('ritmo').classList.contains('hide') && [' ', 'enter', 'f'].includes(e.key.toLowerCase())) { e.preventDefault(); ritmoTocar(); } });
 
 /* ---------- objetos: efecto a la vista y premio por tocar "justo a tiempo" ---------- */
 // color de cada ícono = color de la barra que más mueve (para que no se mezclen)
 function efClave(id) {
-  if (id === 'telefono') return 'tel'; if (id === 'nevera') return 'nevera'; if (id === 'sentarse') return 'sentarse'; if (id === 'acostarse') return 'acostarse';
+  if (id === 'telefono') return 'tel'; if (id === 'nevera') return 'nevera'; if (id === 'libro') return 'libro'; if (id === 'sentarse') return 'sentarse'; if (id === 'acostarse') return 'acostarse';
   const ef = CONFIG.acciones[id].efecto || {}, ks = Object.keys(ef).filter(k => ef[k]); if (!ks.length) return 'animo';
   return ef.sueno ? 'sueno' : ks.sort((a, b) => Math.abs(ef[b]) - Math.abs(ef[a]))[0];
 }
-function efColor(id) { const k = efClave(id); return COL_EF[k] || { tel: '#5cd38a', nevera: '#ff7ab6', sentarse: '#7fd0c8', acostarse: '#ff5a6b' }[k]; }
+function efColor(id) { const k = efClave(id); return COL_EF[k] || { tel: '#5cd38a', nevera: '#ff7ab6', libro: '#b07cf6', sentarse: '#7fd0c8', acostarse: '#ff5a6b' }[k]; }
 function efEtiqueta(id) {
   if (id === 'telefono') return T('Celular');
-  if (id === 'nevera') return `🎁 ${T('Sorpresa')}`;
+  if (id === 'nevera') return `👀 ${T('Elige algo')}`;
+  if (id === 'libro') return `+${T('Páginas')}`;
   if (id === 'sentarse') return S && S.cama === 'sentado' ? T('Levantarse') : `+${T('Ánimo')} · ${T('Sueño')} ×1.3`;
   if (id === 'acostarse') return S && S.cama === 'acostado' ? T('Levantarse') : `⚠️ ${T('Sueño')} ×5`;
   const ef = CONFIG.acciones[id].efecto || {}, k = efClave(id), v = ef[k];
@@ -58508,6 +58703,7 @@ function efEtiqueta(id) {
 function efTxt(id) {
   if (id === 'telefono') return 'menú';
   if (id === 'nevera') return '🎁 ?';
+  if (id === 'libro') return '📖';
   const ef = CONFIG.acciones[id].efecto || {};
   // una sola cifra: la del sueño si la tiene (es la meta), si no la más grande
   const ks = Object.keys(ef).filter(k => ef[k]); if (!ks.length) return '';
@@ -58684,6 +58880,9 @@ async function iniciarSDK() {
     try { SDK.game.loadingStart(); SDK.game.loadingStop(); } catch (e) {}
     let loc = null; try { loc = SDK.user.systemInfo && SDK.user.systemInfo.locale; } catch (e) {}
     ponerIdioma(idiomaInicial(loc));
+    // CrazyGames puede silenciar el juego desde su página (SDK.game.settings.muteAudio)
+    const muteSDK = st => { M.muteSDK = !!(st && st.muteAudio); try { if (AC) { if (M.muteSDK) AC.suspend(); else if (CONFIG.sonido) AC.resume(); } } catch (e) {} };
+    try { muteSDK(SDK.game.settings); SDK.game.addSettingsChangeListener(muteSDK); } catch (e) {}
     pintarNiveles();
   } catch (e) { M.sdk = null; }
 }
@@ -59240,6 +59439,7 @@ function loop(now) {
     if (M.pausa) { renderer.render(scene, camera); }
     else if (S && !S.fin) {
       if (S.slow > 0) { S.slow -= dt; dt *= CONFIG.casi.escala; }
+      if (M.panel) { panelUpdate(dt); dt *= CONFIG.panelLento; }
       update(dt);
       if (!S.fin) { renderHUD(dt); render3d(dt); coachUpdate(dt); musicaUpdate(); } else renderFin(dt);
     } else if (S && S.fin) renderFin(dt);
@@ -59264,7 +59464,7 @@ requestAnimationFrame(loop);
 
 // acceso para pruebas automáticas
 $('btnBano').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); irBano(); });
-Object.assign(window, { imagenCompartir, abrirMapa, abrirPausa, ponerEscenario, ponerEscritorio, ponerIdioma, abrirLeyenda, arreglarTodo: () => { M.ritmoAuto = true; if (S && S.deploy) S.deploy.auto = true; }, cerrarLeyenda, ritmoTocar, M, iniciarEvento, irBano, cerrarVirus: () => S && S.ventanas.slice().forEach(cerrarVentana), alumbrarTodos: () => S && S.sustos.slice().forEach(alumbrar), CONFIG_SECRETO: () => CONFIG.secreto, reventarTodas: () => S && S.burbujas.slice().forEach(reventar), tocarObjeto, CONFIG, update, empezar, usarAccion, usarCelular, estadoBoton, botones, horaTxt, minutos, irArea, render3d, renderHUD, fin });
+Object.assign(window, { abrirNevera, abrirLibro, panelCerrar, imagenCompartir, abrirMapa, abrirPausa, ponerEscenario, ponerEscritorio, ponerIdioma, abrirLeyenda, arreglarTodo: () => { M.ritmoAuto = true; if (S && S.deploy) S.deploy.auto = true; }, cerrarLeyenda, ritmoTocar, M, iniciarEvento, irBano, cerrarVirus: () => S && S.ventanas.slice().forEach(cerrarVentana), alumbrarTodos: () => S && S.sustos.slice().forEach(alumbrar), CONFIG_SECRETO: () => CONFIG.secreto, reventarTodas: () => S && S.burbujas.slice().forEach(reventar), tocarObjeto, CONFIG, update, empezar, usarAccion, usarCelular, estadoBoton, botones, horaTxt, minutos, irArea, render3d, renderHUD, fin });
 Object.defineProperty(window, 'S', { get: () => S, configurable: true });
 
 })();
