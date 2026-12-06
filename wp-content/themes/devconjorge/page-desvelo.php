@@ -2,6 +2,8 @@
 /**
  * Sala de Desvelo. El juego ocupa la pantalla completa, sin menú, reproductor, ni elementos del tema.
  * Disponible hasta el 18 de diciembre de 2026 a las 23:59 hora de Bogotá (UTC-5).
+ * 
+ * Incluye tracking con Google Analytics y contador propio del lado del servidor.
  *
  * @package devconjorge
  */
@@ -43,13 +45,36 @@ if ( $expirado ) {
 	exit;
 }
 
-// Si el juego está disponible, servir el archivo HTML directamente.
+// Registrar visita en el contador del servidor.
+dcj_registrar_visita_desvelo();
+
+// Leer el archivo del juego.
 $archivo_juego = get_template_directory() . '/desvelo/index.html';
-if ( file_exists( $archivo_juego ) ) {
-	header( 'Content-Type: text/html; charset=utf-8' );
-	readfile( $archivo_juego );
-	exit;
+if ( ! file_exists( $archivo_juego ) ) {
+	wp_die( 'El juego no está disponible en este momento.' );
 }
 
-// Fallback si no existe el archivo.
-wp_die( 'El juego no está disponible en este momento.' );
+$contenido_html = file_get_contents( $archivo_juego );
+if ( false === $contenido_html ) {
+	wp_die( 'Error al cargar el juego.' );
+}
+
+// Obtener el ID de Google Analytics.
+$ga_id = defined( 'DCJ_GA_ID' ) ? DCJ_GA_ID : get_option( 'dcj_ga_id', '' );
+
+// Inyectar Google Analytics en el <head> si está configurado.
+if ( ! empty( $ga_id ) && preg_match( '/^G-[A-Z0-9]+$/', $ga_id ) ) {
+	$gtag_script = sprintf(
+		"\n<!-- Google Analytics -->\n<script async src=\"https://www.googletagmanager.com/gtag/js?id=%s\"></script>\n<script>\nwindow.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());\ngtag('config', '%s');\n</script>\n",
+		esc_attr( $ga_id ),
+		esc_attr( $ga_id )
+	);
+	
+	// Inyectar antes del cierre de </head>.
+	$contenido_html = str_replace( '</head>', $gtag_script . '</head>', $contenido_html );
+}
+
+// Servir el HTML modificado.
+header( 'Content-Type: text/html; charset=utf-8' );
+echo $contenido_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+exit;

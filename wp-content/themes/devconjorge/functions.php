@@ -165,6 +165,118 @@ function dcj_excluir_desvelo( $query ) {
 add_action( 'pre_get_posts', 'dcj_excluir_desvelo' );
 
 /**
+ * Registra una visita al juego Desvelo.
+ * Guarda un contador por día y por utm_source (o "directo").
+ * No guarda IPs ni datos personales.
+ */
+function dcj_registrar_visita_desvelo() {
+	$hoy        = wp_date( 'Y-m-d' );
+	$utm_source = isset( $_GET['utm_source'] ) ? sanitize_text_field( wp_unslash( $_GET['utm_source'] ) ) : 'directo'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	
+	// Limpiar utm_source: solo letras, números, guiones y guiones bajos.
+	$utm_source = preg_replace( '/[^a-z0-9_-]/i', '', $utm_source );
+	if ( empty( $utm_source ) ) {
+		$utm_source = 'directo';
+	}
+	
+	// Obtener el contador actual.
+	$stats = get_option( 'dcj_desvelo_stats', array() );
+	
+	// Inicializar la estructura si no existe.
+	if ( ! isset( $stats[ $hoy ] ) ) {
+		$stats[ $hoy ] = array();
+	}
+	if ( ! isset( $stats[ $hoy ][ $utm_source ] ) ) {
+		$stats[ $hoy ][ $utm_source ] = 0;
+	}
+	
+	// Incrementar el contador.
+	$stats[ $hoy ][ $utm_source ]++;
+	
+	// Guardar en la opción de WordPress.
+	update_option( 'dcj_desvelo_stats', $stats, false );
+}
+
+/**
+ * Endpoint de API REST para leer las estadísticas de Desvelo.
+ * Solo accesible para usuarios administradores o con token válido.
+ */
+function dcj_registrar_endpoint_desvelo_stats() {
+	register_rest_route(
+		'dcj/v1',
+		'/desvelo-stats',
+		array(
+			'methods'             => 'GET',
+			'callback'            => 'dcj_endpoint_desvelo_stats',
+			'permission_callback' => 'dcj_verificar_permiso_desvelo_stats',
+		)
+	);
+}
+add_action( 'rest_api_init', 'dcj_registrar_endpoint_desvelo_stats' );
+
+/**
+ * Verifica si el usuario tiene permiso para leer las estadísticas de Desvelo.
+ * Permite:
+ * 1. Usuarios administradores autenticados
+ * 2. Requests con el token correcto en el header X-DCJ-Stats-Token
+ *
+ * @return bool
+ */
+function dcj_verificar_permiso_desvelo_stats() {
+	// Permitir a usuarios administradores.
+	if ( current_user_can( 'manage_options' ) ) {
+		return true;
+	}
+	
+	// Verificar token en el header.
+	$token_enviado = isset( $_SERVER['HTTP_X_DCJ_STATS_TOKEN'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_DCJ_STATS_TOKEN'] ) ) : '';
+	$token_valido  = defined( 'DCJ_STATS_TOKEN' ) ? DCJ_STATS_TOKEN : get_option( 'dcj_stats_token', '' );
+	
+	if ( ! empty( $token_valido ) && hash_equals( $token_valido, $token_enviado ) ) {
+		return true;
+	}
+	
+	return false;
+}
+
+/**
+ * Callback del endpoint para devolver las estadísticas de Desvelo.
+ *
+ * @param WP_REST_Request $request Request.
+ * @return WP_REST_Response
+ */
+function dcj_endpoint_desvelo_stats( $request ) {
+	$stats = get_option( 'dcj_desvelo_stats', array() );
+	
+	// Calcular totales.
+	$total_visitas    = 0;
+	$total_por_source = array();
+	
+	foreach ( $stats as $dia => $sources ) {
+		foreach ( $sources as $source => $count ) {
+			$total_visitas += $count;
+			if ( ! isset( $total_por_source[ $source ] ) ) {
+				$total_por_source[ $source ] = 0;
+			}
+			$total_por_source[ $source ] += $count;
+		}
+	}
+	
+	// Ordenar por fecha descendente.
+	krsort( $stats );
+	
+	return rest_ensure_response(
+		array(
+			'success'          => true,
+			'total_visitas'    => $total_visitas,
+			'total_por_source' => $total_por_source,
+			'por_dia'          => $stats,
+			'ultimo_acceso'    => wp_date( 'Y-m-d H:i:s' ),
+		)
+	);
+}
+
+/**
  * Preconectar con Google Fonts y YouTube.
  *
  * @param array  $urls          URLs.
