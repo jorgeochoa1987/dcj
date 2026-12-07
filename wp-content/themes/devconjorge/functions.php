@@ -126,6 +126,47 @@ function dcj_body_desvelo( $classes ) {
 add_filter( 'body_class', 'dcj_body_desvelo' );
 
 /**
+ * Ocultar la admin bar en la página de Desvelo.
+ */
+function dcj_ocultar_admin_bar_desvelo() {
+	if ( is_page( 'desvelo' ) ) {
+		show_admin_bar( false );
+	}
+}
+add_action( 'wp', 'dcj_ocultar_admin_bar_desvelo' );
+
+/**
+ * Desencolar estilos del tema en Desvelo para evitar que alteren el juego.
+ * Solo mantiene los scripts de métricas (gtag, Site Kit, etc.).
+ */
+function dcj_desencolar_estilos_desvelo() {
+	if ( ! is_page( 'desvelo' ) ) {
+		return;
+	}
+	
+	// Desencolar estilos del tema.
+	wp_dequeue_style( 'dcj-fonts' );
+	wp_dequeue_style( 'dcj-main' );
+	wp_dequeue_style( 'dcj-style' );
+	wp_dequeue_style( 'devconjorge-style' );
+	
+	// Desencolar estilos de WordPress que no son necesarios.
+	wp_dequeue_style( 'wp-block-library' );
+	wp_dequeue_style( 'wp-block-library-theme' );
+	wp_dequeue_style( 'global-styles' );
+	wp_dequeue_style( 'classic-themes-styles' );
+	
+	// Desencolar scripts del tema que no son métricas.
+	wp_dequeue_script( 'dcj-main' );
+	wp_dequeue_script( 'devconjorge-scripts' );
+	
+	// Remover estilos inline que puedan afectar el juego.
+	wp_deregister_style( 'dcj-fonts' );
+	wp_deregister_style( 'dcj-main' );
+}
+add_action( 'wp_enqueue_scripts', 'dcj_desencolar_estilos_desvelo', 999 );
+
+/**
  * Crea /desvelo/ si todavía no existe.
  * Disponible hasta el 18 de diciembre de 2026.
  */

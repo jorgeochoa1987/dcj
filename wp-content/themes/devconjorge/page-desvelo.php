@@ -4,6 +4,7 @@
  * Disponible hasta el 18 de diciembre de 2026 a las 23:59 hora de Bogotá (UTC-5).
  * 
  * Incluye tracking con Google Analytics y contador propio del lado del servidor.
+ * Carga wp_head() y wp_footer() para mantener las métricas del sitio.
  *
  * @package devconjorge
  */
@@ -59,20 +60,35 @@ if ( false === $contenido_html ) {
 	wp_die( 'Error al cargar el juego.' );
 }
 
-// Obtener el ID de Google Analytics/Tag Manager.
-$ga_id = dcj_obtener_ga_id();
+// Capturar wp_head() para inyectarlo en el <head> del juego.
+ob_start();
+wp_head();
+$wp_head_content = ob_get_clean();
 
-// Inyectar Google Analytics en el <head> si está configurado.
-if ( ! empty( $ga_id ) && preg_match( '/^(G|GT|GTM|AW|DC)-[A-Z0-9]+$/i', $ga_id ) ) {
+// Capturar wp_footer() para inyectarlo antes de </body>.
+ob_start();
+wp_footer();
+$wp_footer_content = ob_get_clean();
+
+// Verificar si wp_head() ya incluye gtag con el ID esperado.
+$ga_id                = dcj_obtener_ga_id();
+$gtag_ya_en_head      = ! empty( $ga_id ) && stripos( $wp_head_content, $ga_id ) !== false;
+
+// Solo inyectar gtag manualmente si no está en wp_head().
+if ( ! $gtag_ya_en_head && ! empty( $ga_id ) && preg_match( '/^(G|GT|GTM|AW|DC)-[A-Z0-9]+$/i', $ga_id ) ) {
 	$gtag_script = sprintf(
-		"\n<!-- Google Analytics -->\n<script async src=\"https://www.googletagmanager.com/gtag/js?id=%s\"></script>\n<script>\nwindow.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());\ngtag('config', '%s');\n</script>\n",
+		"\n<!-- Google Analytics (Desvelo) -->\n<script async src=\"https://www.googletagmanager.com/gtag/js?id=%s\"></script>\n<script>\nwindow.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());\ngtag('config', '%s');\n</script>\n",
 		esc_attr( $ga_id ),
 		esc_attr( $ga_id )
 	);
-	
-	// Inyectar antes del cierre de </head>.
-	$contenido_html = str_replace( '</head>', $gtag_script . '</head>', $contenido_html );
+	$wp_head_content .= $gtag_script;
 }
+
+// Inyectar wp_head() antes del cierre de </head>.
+$contenido_html = str_replace( '</head>', $wp_head_content . "\n</head>", $contenido_html );
+
+// Inyectar wp_footer() antes del cierre de </body>.
+$contenido_html = str_replace( '</body>', $wp_footer_content . "\n</body>", $contenido_html );
 
 // Servir el HTML modificado.
 header( 'Content-Type: text/html; charset=utf-8' );
