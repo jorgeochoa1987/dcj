@@ -2,6 +2,9 @@
 /**
  * Sala de Desvelo. El juego ocupa la pantalla completa, sin menú, reproductor, ni elementos del tema.
  * Disponible hasta el 18 de diciembre de 2026 a las 23:59 hora de Bogotá (UTC-5).
+ * 
+ * Incluye tracking con Google Analytics y contador propio del lado del servidor.
+ * Carga wp_head() y wp_footer() para mantener las métricas del sitio.
  *
  * @package devconjorge
  */
@@ -43,13 +46,51 @@ if ( $expirado ) {
 	exit;
 }
 
-// Si el juego está disponible, servir el archivo HTML directamente.
+// Registrar visita en el contador del servidor.
+dcj_registrar_visita_desvelo();
+
+// Leer el archivo del juego.
 $archivo_juego = get_template_directory() . '/desvelo/index.html';
-if ( file_exists( $archivo_juego ) ) {
-	header( 'Content-Type: text/html; charset=utf-8' );
-	readfile( $archivo_juego );
-	exit;
+if ( ! file_exists( $archivo_juego ) ) {
+	wp_die( 'El juego no está disponible en este momento.' );
 }
 
-// Fallback si no existe el archivo.
-wp_die( 'El juego no está disponible en este momento.' );
+$contenido_html = file_get_contents( $archivo_juego );
+if ( false === $contenido_html ) {
+	wp_die( 'Error al cargar el juego.' );
+}
+
+// Capturar wp_head() para inyectarlo en el <head> del juego.
+ob_start();
+wp_head();
+$wp_head_content = ob_get_clean();
+
+// Capturar wp_footer() para inyectarlo antes de </body>.
+ob_start();
+wp_footer();
+$wp_footer_content = ob_get_clean();
+
+// Verificar si wp_head() ya incluye gtag con el ID esperado.
+$ga_id                = dcj_obtener_ga_id();
+$gtag_ya_en_head      = ! empty( $ga_id ) && stripos( $wp_head_content, $ga_id ) !== false;
+
+// Solo inyectar gtag manualmente si no está en wp_head().
+if ( ! $gtag_ya_en_head && ! empty( $ga_id ) && preg_match( '/^(G|GT|GTM|AW|DC)-[A-Z0-9]+$/i', $ga_id ) ) {
+	$gtag_script = sprintf(
+		"\n<!-- Google Analytics (Desvelo) -->\n<script async src=\"https://www.googletagmanager.com/gtag/js?id=%s\"></script>\n<script>\nwindow.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());\ngtag('config', '%s');\n</script>\n",
+		esc_attr( $ga_id ),
+		esc_attr( $ga_id )
+	);
+	$wp_head_content .= $gtag_script;
+}
+
+// Inyectar wp_head() antes del cierre de </head>.
+$contenido_html = str_replace( '</head>', $wp_head_content . "\n</head>", $contenido_html );
+
+// Inyectar wp_footer() antes del cierre de </body>.
+$contenido_html = str_replace( '</body>', $wp_footer_content . "\n</body>", $contenido_html );
+
+// Servir el HTML modificado.
+header( 'Content-Type: text/html; charset=utf-8' );
+echo $contenido_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+exit;
