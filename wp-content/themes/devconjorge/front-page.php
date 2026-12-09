@@ -113,10 +113,8 @@ $dcj_desvelo_disponible = time() <= strtotime( '2026-12-18 23:59:00 America/Bogo
 		<h2 id="juegos-t" class="h2">Hecho desde el código, para distraerte un rato.</h2>
 	</div>
 	<div class="juegos-grid">
-		<article class="juego glass tilt reveal">
-			<div class="juego__portada juego__portada--zombia" aria-hidden="true">
-				<span class="juego__badge">16:9</span>
-			</div>
+		<article class="juego tilt reveal">
+			<div class="juego__portada" data-title="ZOMBIA" aria-hidden="true"></div>
 			<div class="juego__body">
 				<h3 class="h3">Zombia</h3>
 				<p>Sobrevive oleadas de zombis en un mundo pixel art. Elige tu héroe y resiste hasta el amanecer.</p>
@@ -124,10 +122,8 @@ $dcj_desvelo_disponible = time() <= strtotime( '2026-12-18 23:59:00 America/Bogo
 			</div>
 		</article>
 		<?php if ( $dcj_desvelo_disponible ) : ?>
-		<article class="juego glass tilt reveal">
-			<div class="juego__portada juego__portada--desvelo" aria-hidden="true">
-				<span class="juego__badge">9:16</span>
-			</div>
+		<article class="juego tilt reveal">
+			<div class="juego__portada" data-title="DESVELO" aria-hidden="true"></div>
 			<div class="juego__body">
 				<h3 class="h3">Desvelo</h3>
 				<p>Administra tu sueño, cafeína y concentración en 3D. Llega al viernes sin dormir.</p>
