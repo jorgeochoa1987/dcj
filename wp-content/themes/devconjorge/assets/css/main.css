@@ -626,18 +626,15 @@ body.desvelo-sala .wa-pegado { display: none; }
 }
 
 /* Juegos */
-.juegos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 32px; }
-.juego { display: flex; flex-direction: column; gap: 0; overflow: hidden; background: #161916; border: 1px solid rgba(242, 240, 230, 0.08); }
-.juego__portada { position: relative; width: 100%; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #0D0F0D; }
-.juego__portada::before { content: attr(data-title); position: absolute; font-family: var(--display); font-size: 64px; font-weight: 700; color: rgba(242, 240, 230, 0.12); letter-spacing: 0.05em; }
-.juego__body { padding: 24px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
-.juego__body .h3 { margin: 0; color: var(--tinta); }
-.juego__body p { margin: 0; color: rgba(242, 240, 230, 0.7); line-height: 1.5; flex: 1; }
-.juego__body .btn { margin-top: 8px; }
+.juegos__titulo { text-align: center; margin: 0 0 40px; font-family: var(--display); font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; color: var(--tinta); }
+.juegos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; align-items: start; }
+.juego-card { display: block; overflow: hidden; border-radius: 12px; border: 2px solid transparent; background: #161916; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+.juego-card:hover, .juego-card:focus-visible { border-color: var(--lima); box-shadow: 0 0 0 1px var(--lima); outline: none; }
+.juego-card img { display: block; width: 100%; height: auto; vertical-align: middle; }
 
 @media (max-width: 768px) {
 	.juegos-grid { grid-template-columns: 1fr; }
-	.juego__portada::before { font-size: 48px; }
+	.juegos__titulo { margin-bottom: 28px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
