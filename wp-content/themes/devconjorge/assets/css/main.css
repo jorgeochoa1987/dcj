@@ -625,6 +625,25 @@ body.desvelo-sala .wa-pegado { display: none; }
 	100% { opacity: 0; transform: scale(1.4) translateY(-60px); }
 }
 
+/* Juegos */
+.juegos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 32px; }
+.juego { display: flex; flex-direction: column; gap: 0; overflow: hidden; }
+.juego__portada { position: relative; width: 100%; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.juego__portada--zombia { background: linear-gradient(135deg, #0b1020 0%, #1d2c5e 100%); }
+.juego__portada--zombia::before { content: "ZOMBIA"; position: absolute; font-family: var(--display); font-size: 64px; font-weight: 700; color: rgba(255, 210, 63, 0.15); letter-spacing: 0.05em; }
+.juego__portada--desvelo { background: linear-gradient(135deg, #141628 0%, #1f2244 100%); }
+.juego__portada--desvelo::before { content: "DESVELO"; position: absolute; font-family: var(--display); font-size: 56px; font-weight: 700; color: rgba(139, 124, 246, 0.15); letter-spacing: 0.05em; }
+.juego__badge { position: absolute; top: 12px; right: 12px; background: rgba(13, 15, 13, 0.8); backdrop-filter: blur(10px); padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; color: var(--lima); letter-spacing: 0.05em; }
+.juego__body { padding: 24px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.juego__body .h3 { margin: 0; }
+.juego__body p { margin: 0; color: var(--muted); line-height: 1.5; flex: 1; }
+.juego__body .btn { margin-top: 8px; }
+
+@media (max-width: 768px) {
+	.juegos-grid { grid-template-columns: 1fr; }
+	.juego__portada--zombia::before, .juego__portada--desvelo::before { font-size: 48px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
 	*, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
 	.word { opacity: 1; transform: none; filter: none; }
