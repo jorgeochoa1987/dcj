@@ -108,28 +108,15 @@ $dcj_desvelo_disponible = time() <= strtotime( '2026-12-18 23:59:00 America/Bogo
 ?>
 
 <section class="section wrap juegos" aria-labelledby="juegos-t">
-	<div class="section__head reveal">
-		<p class="eyebrow">JUEGOS DE LA COMUNIDAD</p>
-		<h2 id="juegos-t" class="h2">Hecho desde el código, para distraerte un rato.</h2>
-	</div>
+	<h2 id="juegos-t" class="juegos__titulo reveal">Juegos</h2>
 	<div class="juegos-grid">
-		<article class="juego tilt reveal">
-			<div class="juego__portada" data-title="ZOMBIA" aria-hidden="true"></div>
-			<div class="juego__body">
-				<h3 class="h3">Zombia</h3>
-				<p>Sobrevive oleadas de zombis en un mundo pixel art. Elige tu héroe y resiste hasta el amanecer.</p>
-				<a class="btn btn--lima btn--block" href="<?php echo esc_url( home_url( '/zombia/' ) ); ?>">Jugar</a>
-			</div>
-		</article>
+		<a class="juego-card reveal" href="<?php echo esc_url( home_url( '/zombia/' ) ); ?>">
+			<img src="<?php echo esc_url( DCJ_URI . '/assets/img/juegos/zombia.jpg?v=' . DCJ_VERSION ); ?>" alt="Zombia" width="1280" height="720" loading="lazy" decoding="async">
+		</a>
 		<?php if ( $dcj_desvelo_disponible ) : ?>
-		<article class="juego tilt reveal">
-			<div class="juego__portada" data-title="DESVELO" aria-hidden="true"></div>
-			<div class="juego__body">
-				<h3 class="h3">Desvelo</h3>
-				<p>Administra tu sueño, cafeína y concentración en 3D. Llega al viernes sin dormir.</p>
-				<a class="btn btn--lima btn--block" href="<?php echo esc_url( home_url( '/desvelo/' ) ); ?>">Jugar</a>
-			</div>
-		</article>
+		<a class="juego-card reveal" href="<?php echo esc_url( home_url( '/desvelo/' ) ); ?>">
+			<img src="<?php echo esc_url( DCJ_URI . '/assets/img/juegos/desvelo.jpg?v=' . DCJ_VERSION ); ?>" alt="Desvelo" width="405" height="720" loading="lazy" decoding="async">
+		</a>
 		<?php endif; ?>
 	</div>
 </section>

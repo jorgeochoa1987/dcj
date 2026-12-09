@@ -103,11 +103,6 @@ html,body{margin:0;height:100%;background:#0b0c18;color:var(--ink);font-family:s
 .act.bloq .cdt{font-size:calc(var(--u)*1.4);font-weight:800;color:var(--muted)}
 .act.no{animation:no .25s}
 @keyframes no{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-#phoneMenu{position:absolute;inset:0;background:rgba(10,11,26,.96);display:flex;flex-direction:column;gap:calc(var(--u)*.8);padding:calc(var(--u)*1.2);z-index:4}
-#phoneMenu .t{text-align:center;font-weight:800;font-size:calc(var(--u)*1.8)}
-#phoneMenu button{flex:1;border:none;border-radius:14px;background:var(--panel);color:var(--ink);font:inherit;font-size:calc(var(--u)*1.7);font-weight:700;box-shadow:0 4px 0 #000,inset 0 0 0 2px #343a78;text-align:left;padding:0 14px}
-#phoneMenu button small{display:block;font-weight:500;color:var(--muted);font-size:calc(var(--u)*1.2)}
-#phoneMenu #pmClose{flex:.6;text-align:center;background:#2a2d55}
 
 /* PANTALLAS */
 .screen{position:absolute;inset:0;z-index:20;background:rgba(12,13,30,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;gap:12px}
@@ -178,13 +173,6 @@ html,body{margin:0;height:100%;background:#0b0c18;color:var(--ink);font-family:s
 .flecha.izq .ar{animation-name:empujaI}
 @keyframes empuja{50%{transform:translateX(4px)}}@keyframes empujaI{50%{transform:translateX(-4px)}}
 .flecha.off{opacity:.4}
-#phoneMenu{position:absolute;left:0;right:0;bottom:0;top:auto;height:62%;background:rgba(10,11,26,.97);display:flex;flex-direction:column;gap:calc(var(--u)*.7);padding:calc(var(--u)*1.2);z-index:6;border-radius:18px 18px 0 0;box-shadow:0 -4px 0 #ffd36b}
-#phoneMenu .t{text-align:center;font-weight:800;font-size:calc(var(--u)*1.8)}
-#phoneMenu button{flex:1;border:none;border-radius:14px;background:var(--panel);color:var(--ink);font:inherit;font-size:calc(var(--u)*1.6);font-weight:700;box-shadow:0 4px 0 #000,inset 0 0 0 2px #343a78;text-align:left;padding:0 14px}
-#phoneMenu button i{font-style:normal;color:#ffd36b}
-#phoneMenu button.off{opacity:.45}
-#phoneMenu button small{display:block;font-weight:500;color:var(--muted);font-size:calc(var(--u)*1.15)}
-#phoneMenu #pmClose{flex:.6;text-align:center;background:#2a2d55}
 #ayuda{position:absolute;left:50%;top:calc(var(--u)*1);transform:translateX(-50%);z-index:2;font-size:calc(var(--u)*1.3);font-weight:700;color:#fff;background:rgba(10,11,26,.6);padding:4px 10px;border-radius:99px;pointer-events:none;transition:opacity 1s}
 .distr{position:absolute;z-index:5;width:calc(var(--u)*6.5);height:calc(var(--u)*6.5);border:none;padding:0;background:none;touch-action:manipulation;animation:distrIn .3s cubic-bezier(.3,1.6,.5,1),flotaD 1.1s ease-in-out .3s infinite alternate}
 .distr .ring{--p:100;position:absolute;inset:0;border-radius:50%;background:conic-gradient(#ff5a6b calc(var(--p)*1%),rgba(255,255,255,.25) 0)}
@@ -354,7 +342,7 @@ button.secreto.sel{background:#ff2a3a;color:#fff}
 .fondoZ i:nth-child(6){left:15%;animation-delay:2s;color:#ffd36b66}.fondoZ i:nth-child(7){left:70%;animation-delay:5s;color:#ffd36b66}.fondoZ i:nth-child(8){left:90%;animation-delay:7.5s;color:#ffd36b66}
 @keyframes subeZ{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:1}100%{transform:translateY(-110vh) rotate(25deg);opacity:0}}
 #app:has(#inicio:not(.hide)) #hud,#app:has(#final:not(.hide)) #hud{visibility:hidden}
-@media (min-aspect-ratio:1/1){#app{width:min(100vw,calc(100dvh*.9))}#niveles,#nivCard{max-width:calc(var(--u)*56)}}
+@media (min-aspect-ratio:1/1){#app{width:100vw}#niveles,#nivCard{max-width:calc(var(--u)*56)}}
 #leyendaOk{border:none;border-radius:99px;background:linear-gradient(180deg,#ffe08a,#f2b84b);color:#2a1d0f;font:inherit;font-weight:900;font-size:calc(var(--u)*2);padding:10px 30px;box-shadow:0 5px 0 #9a6a14;cursor:pointer}
 
 #coach{position:absolute;left:0;top:0;z-index:55;pointer-events:none;transition:transform .25s ease}
@@ -525,6 +513,94 @@ button.secreto.sel{background:#ff2a3a;color:#fff}
 @keyframes bugMueve{from{transform:rotate(-10deg) translateX(-2px)}to{transform:rotate(10deg) translateX(2px)}}
 @keyframes bugOk{to{transform:translate(-50%,-50%) scale(1.4);opacity:0}}
 @keyframes bugMal{50%{transform:translate(-50%,-50%) scale(1.25)}to{opacity:0}}
+
+/* ---------- CALIDAD (CrazyGames): pantalla completa en horizontal, controles de teclado, tutorial saltable ---------- */
+@media (min-aspect-ratio:1/1){#bars{width:min(100%,calc(var(--u)*120));margin:0 auto}#clockRow{width:min(100%,calc(var(--u)*150));margin:0 auto}}
+.hs.bloq{display:none!important}
+.hs .tecla{display:none;position:absolute;right:calc(var(--u)*-.6);bottom:calc(var(--u)*-.4);min-width:calc(var(--u)*2.1);height:calc(var(--u)*2.1);padding:0 3px;border-radius:5px;background:#f4efe6;color:#14162b;font-weight:900;font-size:calc(var(--u)*1.25);line-height:calc(var(--u)*2.1);text-align:center;box-shadow:0 2px 0 #6a6f99,0 0 0 1.5px #14162b;pointer-events:none}
+#app.conTeclado .hs .tecla:not(:empty){display:block}
+#app.conTeclado .flecha .fl::after{font-size:.8em;opacity:.7;margin-left:.35em}
+#app.conTeclado #flechaIzq .fl::before{content:"A/←";font-size:.7em;opacity:.65;margin-right:.4em;font-weight:900}
+#app.conTeclado #flechaDer .fl::after{content:"→/D";font-size:.7em;opacity:.65;margin-left:.4em;font-weight:900}
+#saltarTuto{position:absolute;right:calc(var(--u)*1.2);top:calc(var(--u)*1.2);z-index:56;border:none;border-radius:99px;background:#14162bcc;color:#fff;font:inherit;font-weight:800;font-size:calc(var(--u)*1.35);padding:calc(var(--u)*.6) calc(var(--u)*1.3);box-shadow:0 0 0 1.5px #ffffff44;cursor:pointer}
+#saltarTuto:hover{background:#2c3070}
+.controles{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(var(--u)*.6) calc(var(--u)*1.6);font-weight:800;font-size:calc(var(--u)*1.25);color:#fff}
+.controles .ctl{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.controles .ctl i{font-style:normal;margin-left:3px}
+.controles .k{display:inline-block;min-width:calc(var(--u)*2.2);height:calc(var(--u)*2.2);line-height:calc(var(--u)*2.2);padding:0 4px;border-radius:6px;background:#f4efe6;color:#14162b;text-align:center;font-weight:900;box-shadow:0 3px 0 #6a6f99,0 0 0 1.5px #14162b}
+#teclasOv{position:absolute;left:50%;bottom:calc(var(--u)*8.5);transform:translateX(-50%);z-index:20;background:#14162be6;border-radius:16px;padding:calc(var(--u)*1) calc(var(--u)*1.8);box-shadow:0 0 0 2px #ffffff22,0 8px 24px #0008;max-width:94%;pointer-events:none;animation:coachIn .35s cubic-bezier(.3,1.6,.5,1)}
+.controles.enPausa{margin-top:calc(var(--u)*1.4);padding-top:calc(var(--u)*1.2);border-top:1px solid #ffffff22;width:100%}
+@media (pointer:coarse){.controles.enPausa{display:none}}
+#app:has(#final:not(.hide)) #toast,#app:has(#inicio:not(.hide)) #toast{display:none}
+@media (min-aspect-ratio:1/1){
+  #plat{left:0;right:0;margin:0 auto;width:min(94%,calc(var(--u)*82))}
+  #panel,#card{left:0;right:0;margin-left:auto;margin-right:auto;width:min(92%,calc(var(--u)*64))}
+  #ritmo{width:min(60%,calc(var(--u)*62))}
+}
+#evPill.ir{cursor:pointer;background:linear-gradient(90deg,#ff5a6b,#f2b84b);box-shadow:0 3px 0 #a3283a;pointer-events:auto}
+@media (hover:hover){.hs:hover .ring{filter:brightness(1.25);box-shadow:0 0 0 3px #fff,0 0 18px var(--c)}.hs:hover .emo{scale:1.12}.flecha:hover,#btnMapa:hover,#saltarTuto:hover,#btnBano:hover{filter:brightness(1.15)}.flecha,#btnMapa,#btnBano{cursor:pointer;transition:filter .15s}.hs .emo{transition:scale .12s}}
+#inicio>*:not(.fondoZ),#final>*{zoom:var(--mz,1)}
+
+/* ---------- CELULAR EN PANTALLA (apps + llamada interactiva) ---------- */
+#phoneMenu{position:absolute;inset:0;z-index:30;background:#050612c4;display:flex;align-items:center;justify-content:center;padding:0;border-radius:0;box-shadow:none;gap:0}
+#phoneMenu .cel{position:relative;height:min(92%,calc(var(--u)*78));aspect-ratio:9/18.5;max-width:94%;background:linear-gradient(160deg,#1c1f3d,#0d0f22);border-radius:calc(var(--u)*4);box-shadow:0 0 0 calc(var(--u)*.7) #2b2f55,0 0 0 calc(var(--u)*1) #0a0b18,0 20px 50px #000c;display:flex;flex-direction:column;overflow:hidden;animation:celSube .35s cubic-bezier(.3,1.4,.5,1)}
+@keyframes celSube{from{transform:translateY(40%) rotate(4deg);opacity:0}}
+.celTop{display:flex;justify-content:space-between;align-items:center;padding:calc(var(--u)*1.1) calc(var(--u)*2.2) calc(var(--u)*.4);font-size:calc(var(--u)*1.15);font-weight:800;color:#cfd4ff}
+.celTop .notch{width:28%;height:calc(var(--u)*1.6);background:#000;border-radius:99px}
+.celPant{flex:1;display:flex;flex-direction:column;padding:calc(var(--u)*1) calc(var(--u)*1.4);gap:calc(var(--u)*1);min-height:0}
+.celTit{text-align:center;font-weight:900;font-size:calc(var(--u)*1.6);color:#fff}
+#phoneMenu .apps{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1);flex:1;align-content:center}
+#phoneMenu .apps button,#contactos button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;border:none;background:#ffffff0d;border-radius:calc(var(--u)*1.8);padding:calc(var(--u)*1.1) 4px;color:#fff;font:inherit;cursor:pointer;box-shadow:inset 0 0 0 1.5px #ffffff18;text-align:center;flex:none;transition:transform .12s,background .12s}
+#phoneMenu .apps button:hover,#contactos button:hover{background:#ffffff1c;transform:translateY(-2px)}
+#phoneMenu .apps button:active,#contactos button:active{transform:scale(.95)}
+#phoneMenu .ap{display:flex;align-items:center;justify-content:center;width:calc(var(--u)*5.6);height:calc(var(--u)*5.6);border-radius:calc(var(--u)*1.5);background:var(--a);font-size:calc(var(--u)*3);box-shadow:0 4px 0 #0007,inset 0 2px 0 #fff5}
+#phoneMenu .apps b,#contactos b{font-size:calc(var(--u)*1.45);font-weight:900}
+#phoneMenu .apps small,#contactos small{display:block;font-size:calc(var(--u)*1.05);color:#aab0dd;font-weight:700;line-height:1.2}
+#phoneMenu .apps i{position:absolute;top:4px;right:6px;font-style:normal;font-size:calc(var(--u)*1.05);font-weight:900;color:#ffd36b}
+#phoneMenu .apps button.off{opacity:.4;filter:grayscale(.7)}
+#phoneMenu .apps button .k,#contactos button .k,#llResp button .k{display:none}
+#app.conTeclado #phoneMenu button .k{display:inline-block;position:absolute;left:6px;top:5px;min-width:1.5em;border-radius:5px;background:#f4efe6;color:#14162b;font-size:calc(var(--u)*1.05);font-weight:900;box-shadow:0 2px 0 #6a6f99}
+#contactos{display:flex;flex-direction:column;gap:calc(var(--u)*.9);flex:1;justify-content:center}
+#contactos button{flex-direction:row;justify-content:flex-start;gap:calc(var(--u)*1.2);padding:calc(var(--u)*1) calc(var(--u)*1.4);text-align:left}
+#contactos .av{font-size:calc(var(--u)*3);width:calc(var(--u)*4.6);height:calc(var(--u)*4.6);display:flex;align-items:center;justify-content:center;background:#ffffff14;border-radius:50%}
+#celLlamada{align-items:center;background:radial-gradient(ellipse at 50% 20%,#2c3a7a,#0d0f22 70%)}
+#celLlamada .avatar{margin-top:calc(var(--u)*1.5);font-size:calc(var(--u)*5.5);width:calc(var(--u)*9);height:calc(var(--u)*9);display:flex;align-items:center;justify-content:center;border-radius:50%;background:#ffffff18;box-shadow:0 0 0 4px #ffffff22}
+#celLlamada.sonando .avatar{animation:timbre 1s ease-in-out infinite}
+@keyframes timbre{0%,100%{box-shadow:0 0 0 4px #4fb6e855}50%{box-shadow:0 0 0 calc(var(--u)*2) #4fb6e800}}
+.llNombre{font-weight:900;font-size:calc(var(--u)*2);color:#fff}
+.llEstado{font-size:calc(var(--u)*1.2);color:#aab0dd;font-weight:700}
+#llChat{flex:1;width:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;overflow:hidden;min-height:0}
+#llChat .msg{max-width:85%;padding:calc(var(--u)*.7) calc(var(--u)*1.1);border-radius:14px;font-size:calc(var(--u)*1.25);font-weight:700;animation:coachIn .3s cubic-bezier(.3,1.6,.5,1)}
+#llChat .ella{align-self:flex-start;background:#fff;color:#1d1d2b;border-bottom-left-radius:4px}
+#llChat .yo{align-self:flex-end;background:#4fb6e8;color:#0b1830;border-bottom-right-radius:4px}
+#llChat .ef{align-self:center;font-size:calc(var(--u)*1.1);color:#5cd38a;background:none;padding:0}
+#llResp{display:flex;flex-direction:column;gap:6px;width:100%}
+#llResp button{position:relative;border:none;border-radius:99px;background:#ffffff1a;color:#fff;font:inherit;font-weight:800;font-size:calc(var(--u)*1.25);padding:calc(var(--u)*.8);cursor:pointer;box-shadow:inset 0 0 0 1.5px #ffffff33;animation:coachIn .3s}
+#llResp button:hover{background:#ffffff2e}
+#llResp button small{display:block;font-size:.8em;color:#5cd38a}
+#llColgar{width:calc(var(--u)*6);height:calc(var(--u)*6);border-radius:50%;border:none;background:#ff3b4e;color:#fff;font-size:calc(var(--u)*2.6);transform:rotate(135deg);box-shadow:0 4px 0 #a3283a;cursor:pointer;margin-bottom:calc(var(--u)*.6);flex:none}
+.celHome{margin:calc(var(--u)*.3) auto calc(var(--u)*1);border:none;background:#ffffff22;color:#fff;font:inherit;font-weight:800;font-size:calc(var(--u)*1.15);border-radius:99px;padding:calc(var(--u)*.6) calc(var(--u)*2.6);cursor:pointer;flex:none!important;text-align:center!important}
+
+/* ---------- EMERGENCIAS ---------- */
+#emPill{align-self:flex-start;margin:2px 0;position:relative;overflow:hidden;font-size:calc(var(--u)*1.35);font-weight:900;color:#fff;padding:3px 12px;border-radius:99px;background:#7a1020;box-shadow:0 3px 0 #3a0610;white-space:nowrap;cursor:default}
+#emPill::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p,100%);background:#ff3b4e;z-index:-1;transition:width .3s linear}
+#emPill{isolation:isolate}
+#emPill.ir{cursor:pointer;pointer-events:auto;animation:latA .9s infinite}
+#emPill.urge{animation:latA .35s infinite}
+#emPill.bueno{background:#0f5a35}#emPill.bueno::before{background:#2fb36a}
+.emObj{position:absolute;z-index:7;transform:translate(-50%,-50%);width:calc(var(--u)*7);height:calc(var(--u)*7);border-radius:50%;border:none;cursor:pointer;background:radial-gradient(circle,#fff6 0,#ff6a1a55 55%,#ff3b4e00 70%);display:flex;align-items:center;justify-content:center;padding:0;animation:emLat .6s ease-in-out infinite}
+.emObj em{font-style:normal;font-size:calc(var(--u)*4);filter:drop-shadow(0 3px 4px #000a);pointer-events:none}
+.emObj.bueno{background:radial-gradient(circle,#fff8 0,#5cd38a66 55%,#0000 70%)}
+.emObj.ok{animation:none;scale:1.3;opacity:.9;transition:scale .2s,opacity .3s}
+.emObj .k{display:none;position:absolute;right:4px;bottom:4px;min-width:1.5em;border-radius:5px;background:#f4efe6;color:#14162b;font-size:calc(var(--u)*1.1);font-weight:900;box-shadow:0 2px 0 #6a6f99;pointer-events:none}
+#app.conTeclado .emObj .k{display:block}
+@keyframes emLat{50%{scale:1.15}}
+.emConf{position:absolute;top:45%;width:8px;height:12px;border-radius:2px;z-index:8;pointer-events:none;animation:emConf .9s ease-out forwards}
+@keyframes emConf{to{transform:translate(var(--dx),-160px) rotate(540deg);opacity:0}}
+.flecha.emerg{box-shadow:0 0 0 3px #ff3b4e,0 0 18px #ff3b4e;animation:latA .6s infinite}
+.flecha.emerg .fl::after{content:" 🚨"}
+#app.emActiva .hs{opacity:.3}
+.emObj{box-shadow:0 0 0 3px #fff8}
 </style>
 </head>
 <body>
@@ -536,7 +612,7 @@ button.secreto.sel{background:#ff2a3a;color:#fff}
         <div id="atenTxt"><b>🧠 Atención</b><span id="atenEstado">En la zona</span></div></div>
       <div id="side"><button id="btnPausa" aria-label="Pausa">⏸</button><button id="mute" aria-label="Sonido">🔊</button></div>
     </div>
-    <div id="evPill" class="hide"></div>
+    <div id="evPill" class="hide"></div><div id="emPill" class="hide"></div>
     <div id="progRow"><span>🌙</span><div id="prog"><div id="progFill"></div></div><span>☀️</span><button id="btnAyuda" aria-label="Ayuda">?</button></div>
     <div id="bars">
       <div class="bar" id="b-sueno"><span class="ic">💤</span><div class="track"><div class="fill"></div><span class="lbl">Sueño</span><span class="cnt"></span></div></div>
@@ -567,14 +643,29 @@ button.secreto.sel{background:#ff2a3a;color:#fff}
     <div id="atenCab" class="hide"><div id="atenCabRing" class="ringA"><div><b id="atenCabVal">100</b></div></div></div>
     <button id="flechaIzq" class="flecha izq hide"><span class="ar">◀</span><span class="fl"></span></button>
     <button id="btnMapa" aria-label="Plano">🗺️</button><button id="flechaDer" class="flecha der hide"><span class="fl"></span><span class="ar">▶</span></button>
-    <div id="phoneMenu" class="hide">
-      <div class="t">📱 ¿Qué haces con el celular?</div>
-      <button data-op="interesante">✨ Ver algo interesante<i></i><small>Ánimo +18, sueño -6. Puede engancharte 5 s</small></button>
-      <button data-op="aburrido">😐 Ver algo aburrido<i></i><small>Cafeína -15, sueño +10. Calma el temblor</small></button>
-      <button data-op="leer">📖 Leer<i></i><small>Cafeína -8, ánimo +6, sueño +4, +3 páginas</small></button>
-      <button data-op="llamar">📞 Llamar a alguien<i></i><small>Sueño -10, ánimo +20. Hablas 6 s</small></button>
-      <button id="pmClose">Cerrar</button>
-    </div>
+    <div id="phoneMenu" class="hide"><div class="cel">
+      <div class="celTop"><span id="celHora">10:00</span><span class="notch"></span><span>📶 🔋</span></div>
+      <div class="celPant" id="celInicio">
+        <div class="celTit">📱 ¿Qué haces con el celular?</div>
+        <div class="apps">
+          <button data-op="interesante" data-k="1"><span class="ap" style="--a:#ff5ad1">✨</span><b>Videos</b><small>+18 ánimo · −6 sueño</small><i></i></button>
+          <button data-op="aburrido" data-k="2"><span class="ap" style="--a:#7d86b8">😐</span><b>Noticias</b><small>−15 cafeína · +10 sueño</small><i></i></button>
+          <button data-op="leer" data-k="3"><span class="ap" style="--a:#5cd38a">📖</span><b>Leer</b><small>+3 páginas</small><i></i></button>
+          <button data-op="llamar" data-k="4"><span class="ap" style="--a:#4fb6e8">📞</span><b>Llamar</b><small>+20 ánimo · −10 sueño</small><i></i></button>
+        </div>
+      </div>
+      <div class="celPant hide" id="celContactos">
+        <div class="celTit">📞 ¿A quién llamas?</div>
+        <div id="contactos"></div>
+      </div>
+      <div class="celPant hide" id="celLlamada">
+        <div class="avatar" id="llAvatar">👩</div><div class="llNombre" id="llNombre"></div><div class="llEstado" id="llEstado"></div>
+        <div id="llChat"></div>
+        <div id="llResp"></div>
+        <button id="llColgar" aria-label="Colgar">📞</button>
+      </div>
+      <button id="pmClose" class="celHome"><i class="t">Cerrar</i></button>
+    </div></div>
     <div id="ayuda">Toca los objetos para usarlos</div>
     <div id="deployBar" class="hide"><div class="top"><b>🚨 PRODUCCIÓN CAÍDA</b><span class="t"></span></div><div class="pasos"><span>Build</span><span>Tests</span><span>Base de datos</span><span>Release</span></div><div class="pb"><i></i><span class="pct"></span></div><div class="aviso"></div></div>
     <div id="plat" class="hide"><canvas id="platCanvas" width="192" height="108"></canvas><span class="tip">Toca para saltar · 2 toques = doble salto</span></div>
@@ -584,6 +675,8 @@ button.secreto.sel{background:#ff2a3a;color:#fff}
     <div id="panel" class="hide"><div class="pcab"><b id="panelTit"></b><small id="panelSub"></small><button id="panelCerrar">✕</button></div>
       <div id="panelCuerpo"></div><div class="ptiempo"><i id="panelBar"></i></div></div>
     <button id="btnBano" class="hide">🚽 Ir al baño</button>
+    <button id="saltarTuto" class="hide"><i class="t">Saltar tutorial</i> ⏭</button>
+    <div id="teclasOv" class="hide controles"><div class="ctl"><span class="k">🖱️</span><i class="t">Clic en los objetos</i></div><div class="ctl"><span class="k">1</span><span class="k">2</span><span class="k">3</span><i class="t">Usar objeto</i></div><div class="ctl"><span class="k">←</span><span class="k">→</span><i class="t">Cambiar de lugar</i></div><div class="ctl"><span class="k">P</span><i class="t">Pausar</i></div><div class="ctl"><span class="k">M</span><i class="t">Sonido</i></div></div>
     <div id="fundido"></div><div id="flash"></div>
   </div>
 
@@ -603,7 +696,7 @@ button.secreto.sel{background:#ff2a3a;color:#fff}
     <div class="logo"><span class="taza">☕<b class="v1"></b><b class="v2"></b><b class="v3"></b></span><h1>Desvelo</h1></div>
     <p class="sub">Mantén despierta a la persona hasta el amanecer</p>
     <div id="recordChip" class="hide"></div>
-    <div id="tabs"><button data-t="0" class="on">Noches 1–10</button><button data-t="1">Noches 11–20</button></div>
+    <div id="tabs"><button data-t="0" class="on">Noches 1–10</button><button data-t="1">Noches 11–20</button><button data-t="2">Noches 21–30</button></div>
     <div id="niveles"></div>
     <button id="btnSecreto" class="secreto"></button>
     <div id="nivCard"><div id="nivTitulo"></div><div id="nivChips"></div><p id="nivInfo"></p></div>
@@ -625,7 +718,7 @@ button.secreto.sel{background:#ff2a3a;color:#fff}
   </div>
   <div id="mapa" class="hide"><div class="caja"><h3>🗺️ <i class="t">¿A dónde vas?</i></h3><div id="mapaLista"></div><button id="mapaCerrar" class="sec"><i class="t">Cerrar</i></button></div></div>
   <div id="pausa" class="hide"><div class="caja"><h3>⏸ <i class="t">Pausa</i></h3>
-    <button id="pSeguir" class="main">▶ <i class="t">Seguir</i></button><button id="pReiniciar" class="sec">↻ <i class="t">Reiniciar</i></button><button id="pAjustes" class="sec">⚙️ <i class="t">Ajustes</i></button><button id="pMenu" class="sec">🏠 <i class="t">Menú</i></button></div></div>
+    <button id="pSeguir" class="main">▶ <i class="t">Seguir</i></button><button id="pReiniciar" class="sec">↻ <i class="t">Reiniciar</i></button><button id="pAjustes" class="sec">⚙️ <i class="t">Ajustes</i></button><button id="pMenu" class="sec">🏠 <i class="t">Menú</i></button><div class="controles enPausa"><div class="ctl"><span class="k">🖱️</span><i class="t">Clic en los objetos</i></div><div class="ctl"><span class="k">1</span><span class="k">2</span><span class="k">3</span><i class="t">Usar objeto</i></div><div class="ctl"><span class="k">←</span><span class="k">→</span><i class="t">Cambiar de lugar</i></div><div class="ctl"><span class="k">P</span><i class="t">Pausar</i></div><div class="ctl"><span class="k">M</span><i class="t">Sonido</i></div></div></div></div>
   <div id="ajustes" class="hide"><div class="caja"><h3>⚙️ <i class="t">Ajustes</i></h3>
     <label class="fila"><span>🔊 <i class="t">Efectos</i></span><input id="ajFx" type="range" min="0" max="1" step="0.05"></label>
     <label class="fila"><span>🎵 <i class="t">Música</i></span><input id="ajMus" type="range" min="0" max="1" step="0.05"></label>
@@ -55651,7 +55744,7 @@ const CONFIG = {
     tvSoloEnAreaTV: true,                              // crispetas y cambiar de canal solo funcionan en el área de TV
     accionesSeDesbloquean: true,                       // true: cada nivel enseña acciones nuevas. false: todo disponible desde el nivel 1
     areaLibre: true,
-    orinarsePierde: true,                              // true: si aguanta demasiado con la vejiga llena se orina y pierde. false: solo castiga el ánimo                                   // true: el jugador elige estudiar, internet o TV cuando quiera (salvo en eventos)
+    orinarsePierde: false,                              // true: si aguanta demasiado con la vejiga llena se orina y pierde. false: solo castiga el ánimo                                   // true: el jugador elige estudiar, internet o TV cuando quiera (salvo en eventos)
   },
 
   // ---- 20 NIVELES ----
@@ -55717,7 +55810,7 @@ const CONFIG = {
 
   areas: {
     inicial: 'estudio',
-    cambioSeg: 2.2,                  // camina de un área a otra; mientras, no hay acciones
+    cambioSeg: 1.4,                  // camina de un área a otra; mientras, no hay acciones
     lista: {
       estudio:  { nombre: 'Estudiar', icono: '📚', x: 0,  multSueno: 1.0,  animoSube: 0,    distrae: 0,  progreso: { nombre: 'Páginas leídas', porSeg: 0.12 } },
       internet: { nombre: 'Internet', icono: '💻', x: 7,  multSueno: 0.9,  animoSube: 0.08, distrae: 10, progreso: { nombre: 'Videos vistos',  porSeg: 0.05 } },
@@ -55830,16 +55923,17 @@ const CONFIG = {
     avisoSeg: 5,
     lista: {
       examen:  { nombre: 'Examen a las 7 am', area: 'estudio', duracion: 120, multSueno: 1.15, bloqueaTV: true,
-                 regla: 'Sueño x1.15 por los nervios. Lee 8 páginas para la medalla.', medallaPaginas: 8 },
+                 regla: 'Sueño x1.15 por los nervios. Lee 8 páginas en el escritorio para la medalla.', medallaPaginas: 8 },
       deploy:  { nombre: '🚨 Deploy a producción', area: 'internet', duracion: 90, multSueno: 0.85, bajaCafeina: 0.05, llamarAnimo: 25,
-                 regla: 'Producción está caída. Toca cada bicho 🐛 que salga en la consola antes de que se acabe su anillo. Cada arreglo avanza el deploy.',
+                 regla: 'Producción está caída. La consola se abre donde estés: toca cada bicho 🐛 antes de que se acabe su anillo.',
                  // minijuego de ritmo: linea = dónde se toca (0 arriba, 1 abajo); ventana = margen para acertar (crece con la atención)
                  ritmo: { linea: 0.86, ventana: 0.09, caidaSeg: 2.2, cadaSeg: [0.55, 0.95], porAcierto: 3, porFallo: 2, bugCada: 3, bugAnimo: -6 },   // (viejo, ya no se usa)
                  // consola: sale un error cada cadaSeg; tienes vidaSeg (más con buena atención) para tocar 🔧; cada arreglo suma porArreglo %
                  consola: { cadaSeg: [1.3, 2.3], probError: 0.75, max: 3, vidaSeg: 4.2, porArreglo: 9, porFallo: 4, bugCada: 2, bugAnimo: -6 },
                  medallaPrecision: 0.8, rollback: { animo: -15, sueno: 10 } },
       maraton: { nombre: 'Maratón de serie', area: 'tv', duracion: 150, multSueno: 1.3, animoNoBaja: true, esperaCrispetas: 18,
-                 regla: 'El sofá da sueño (x1.3), pero el ánimo no baja.', medallaSuenoMenorA: 70 },
+                 soloEnArea: true, medallaVerSeg: 30,
+                 regla: 'Opcional: frente a la TV el ánimo no baja, pero el sofá da sueño (x1.3). Mira 30 s con sueño bajo 70 para la medalla.', medallaSuenoMenorA: 70 },
     },
   },
 
@@ -55879,6 +55973,47 @@ const app = $('app');
    automáticamente lo que el juego escribe en la página.
    ===================================================================== */
 let LANG = 'es';
+
+/* =====================================================================
+   NOCHES 21–30: CASA DE DOS PISOS + EMERGENCIAS EN LUGARES CONCRETOS
+   Piso 1: TV, cama, escritorio, cocina (+ jardín afuera). Piso 2: cuarto de juegos y Sala de TI (servidores).
+   Las emergencias salen en un cuarto concreto: hay que ir (por las flechas, el plano o tocando el aviso) y tocar
+   los objetivos antes de que se acabe el tiempo. Nunca bloquean moverse ni las demás acciones.
+   ===================================================================== */
+CONFIG.dosPisos = {
+  desdeNivel: 20,                                  // índice 0: la noche 21
+  piso2: { juegos: -60, internet: -53 },           // x de los cuartos de arriba (fila aparte, se llega por la escalera)
+  piso1: { tv: -7, estudio: 0, cocina: 7 },
+  nombres: { internet: { nombre: 'Sala de TI', icono: '🖥️', progreso: 'Tickets resueltos' }, juegos: { nombre: 'Cuarto de juegos', icono: '🎮' } },
+};
+CONFIG.emergencias = {
+  primeraFraccion: 0.12, separacionSeg: [38, 60], ultimoAntesDelFinSeg: 35,
+  lista: {
+    fuego:     { nombre: '🔥 Fuego', aviso: '¡Se prendió fuego en {L}!', lugares: ['cocina', 'tv'], seg: 32, obj: '🔥', n: 4, accion: 'Toca las llamas para apagarlas 🧯',
+                 premio: { animo: 12, sueno: -6 }, castigo: { animo: -22, sueno: 14 }, fallo: '🔥 Se quemó {L}… qué susto' },
+    fuga:      { nombre: '💧 Fuga de agua', aviso: '¡Hay una fuga de agua en {L}!', lugares: ['cocina', 'estudio', 'juegos'], seg: 38, obj: '💧', n: 3, fin: '🔧', accion: 'Seca las gotas y cierra la llave 🔧',
+                 premio: { animo: 10 }, castigo: { animo: -18, hidratacion: -15 }, fallo: '💧 Se inundó {L}' },
+    servidor:  { nombre: '🖥️ Servidor caído', aviso: '¡El servidor se cayó! Ve a la {L}', lugares: ['internet'], seg: 40, obj: '🐛', n: 4, accion: 'Arregla cada bug del servidor',
+                 premio: { animo: 15, sueno: -4 }, castigo: { animo: -25, sueno: 10 }, fallo: '🖥️ El servidor siguió caído… te regañaron' },
+    apagon:    { nombre: '⚡ Se fue la luz', aviso: '¡Apagón! Sube los tacos en {L}', lugares: ['cocina', 'internet'], seg: 40, obj: '🔌', n: 3, accion: 'Sube los 3 tacos de la luz',
+                 premio: { animo: 8 }, castigo: { sueno: 18 }, fallo: '⚡ Sin luz el sueño ganó terreno', oscuro: true, multSueno: 1.25 },
+    domicilio: { nombre: '🛎️ ¡Llegó el domicilio!', aviso: '¡Tocan la puerta! Recibe el pedido en {L}', lugares: ['parque'], seg: 28, obj: '🛎️', n: 1, accion: 'Recibe el pedido 🍕',
+                 premio: { animo: 20, sueno: -10, hidratacion: 10 }, castigo: { animo: -10 }, fallo: '🛵 El domiciliario se fue…', bueno: true },
+  },
+};
+[
+  { m: 1.24, c: 36, e: 3, em: 2, mods: {}, nuevo: 'Casa de dos pisos 🏠: arriba están el cuarto de juegos y la Sala de TI. Primeras emergencias 🔥💧' },
+  { m: 1.25, c: 36, e: 3, em: 2, mods: { espera: 1.05 }, nuevo: 'Más emergencias en distintos cuartos. Usa el plano 🗺️ o toca el aviso para ir directo.' },
+  { m: 1.26, c: 37, e: 3, em: 3, mods: { hidBaja: 1.3 }, nuevo: 'Calor y fugas de agua 💧🥵' },
+  { m: 1.27, c: 37, e: 4, em: 3, mods: { burbujas: 0.75 }, nuevo: 'Vecinos de fiesta y el servidor inestable 🎉🖥️' },
+  { m: 1.28, c: 38, e: 4, em: 3, mods: { efecto: { cafe: 0.85 } }, nuevo: 'Café frío y apagones ⚡🧊' },
+  { m: 1.29, c: 38, e: 4, em: 4, mods: { animoBaja: 1.4 }, nuevo: 'Noche pesada: 4 emergencias 😩' },
+  { m: 1.30, c: 39, e: 4, em: 4, mods: { espera: 1.15, ritmoVel: 1.15 }, nuevo: 'Todo tarda y el deploy va rápido ⏳' },
+  { m: 1.31, c: 39, e: 5, em: 4, mods: { hidBaja: 1.4, burbujas: 0.75 }, nuevo: 'Calor, fiesta y fugas 🥵🎉' },
+  { m: 1.32, c: 40, e: 5, em: 5, mods: { efecto: { cafe: 0.85 }, espera: 1.1 }, nuevo: '5 emergencias: corre entre pisos 🏃' },
+  { m: 1.33, c: 40, e: 5, em: 5, mods: { efecto: { cafe: 0.85 }, hidBaja: 1.4, burbujas: 0.75, espera: 1.1, ritmoVel: 1.25 }, nuevo: 'La noche final de la casa grande 🏠🔥' },
+].forEach(d => CONFIG.niveles.push({ horas: 9, segundos: 420, multSueno: d.m, conc: d.c, eventos: d.e, lista: ['maraton', 'deploy', 'examen'], inicioSueno: 26, emergencias: d.em, mods: d.mods, nuevo: d.nuevo }));
+
 const EN = {
   // HUD y barras
   'Sueño': 'Sleep', 'Cafeína': 'Caffeine', 'Agua': 'Water', 'Ánimo': 'Mood', '🧠 Atención': '🧠 Focus', 'Atención': 'Focus',
@@ -55943,6 +56078,23 @@ const EN = {
   '👁 Se fue la luz… no estás solo': '👁 The power is out… you are not alone', '¡AAAH! 😱': 'AAAH! 😱', '¡¿Qué fue eso?!': 'What was that?!', '¡Algo lo miró! 👀': 'Something is watching! 👀',
   '👁 Se abrió un nivel secreto…': '👁 A secret level has opened…', '🔧 ¡Arreglado!': '🔧 Fixed!', 'Cargando…': 'Loading…', 'Tu navegador no tiene WebGL; el juego 3D no puede abrir.': 'Your browser has no WebGL; the 3D game cannot run.',
 };
+Object.assign(EN, {
+  'Noches 21–30': 'Nights 21–30', 'Piso': 'Floor',
+  'Saltar tutorial': 'Skip tutorial', 'Clic en los objetos': 'Click objects', 'Usar objeto': 'Use object', 'Cambiar de lugar': 'Change room', 'Sonido': 'Sound', 'Pausar': 'Pause',
+  'Tutorial saltado. ¡Aguanta hasta las 11:00 pm! 💪': 'Tutorial skipped. Hold on until 11:00 pm! 💪',
+});
+Object.assign(EN, {
+  'Videos': 'Videos', 'Noticias': 'News', 'Leer': 'Read', 'Llamar': 'Call', '+18 ánimo · −6 sueño': '+18 mood · −6 sleep', '−15 cafeína · +10 sueño': '−15 caffeine · +10 sleep',
+  '+3 páginas': '+3 pages', '+20 ánimo · −10 sueño': '+20 mood · −10 sleep', '📞 ¿A quién llamas?': '📞 Who do you call?', 'Llamando…': 'Calling…', 'No contesta…': 'No answer…',
+  'Mamá': 'Mom', 'Siempre te anima': 'Always cheers you up', 'Andrés': 'Andy', 'También está desvelado': 'Also pulling an all-nighter', 'Equipo de trabajo': 'Work team', 'Ayuda con el deploy (+15%)': 'Helps with the deploy (+15%)',
+  '¿Todavía despierto? ¡Tú puedes! 💪': 'Still awake? You got this! 💪', '¿Ya comiste algo? Come algo rico 🍎': 'Did you eat? Grab a snack 🍎',
+  '¡Yo también sigo despierto! 😵': "I'm still awake too! 😵", '¿Apostamos quién aguanta más? 😏': 'Bet I can stay up longer? 😏',
+  '¡Vimos el error, te ayudamos! 🔧': 'We found the bug, we got you! 🔧', '¿Revisas los logs mientras subimos el fix?': 'Can you check the logs while we push the fix?',
+  '😂 ¡Cuéntame algo chistoso!': '😂 Tell me something funny!', '❓ Hazme una pregunta difícil': '❓ Ask me a hard question', '🎵 ¡Cántame algo!': '🎵 Sing me something!', '🧠 Dime un dato curioso': '🧠 Tell me a fun fact',
+  'Jajaja, ¿sabes por qué el café no duerme? ¡Porque está en grano! ☕😂': "Haha, why did the coffee file a police report? It got mugged! ☕😂",
+  'A ver… ¿cuánto es 17 × 3? 🤔 ¡Piensa rápido!': "Okay… what's 17 × 3? 🤔 Think fast!", '🎶 Despierta, despierta, que ya casi amanece… 🎶': '🎶 Wake up, wake up, the sun is almost up… 🎶',
+  'Los pulpos tienen tres corazones 🐙 ¡Loco!': 'Octopuses have three hearts 🐙 Wild!', '¿Aló? ¿Sigues ahí? 😴': 'Hello? Are you still there? 😴', '¡Bueno, a seguir despierto! 👋': 'Okay, keep staying awake! 👋', '📞 Colgaste': '📞 You hung up',
+});
 const PATRONES = [
   [/^(\d+) · (.+)$/, (m, a, b) => `${a} · ${T(b)}`],
   [/^Nivel (\d+) · meta (.+)$/, (m, a, b) => `Level ${a} · goal ${b}`],
@@ -56014,7 +56166,8 @@ function idiomaInicial(localeSDK) {
   let guardadoL = null; try { guardadoL = localStorage.getItem('desvelo_idioma'); } catch (e) {}
   const enCG = /(^|\.)crazygames\./.test(location.hostname);
   // En CrazyGames el idioma por defecto es inglés (regla de la plataforma); el jugador puede cambiarlo a español en ⚙️ y queda guardado.
-  const loc = (guardadoL || (enCG ? 'en' : (localeSDK || navigator.language)) || 'en').toLowerCase();
+  // requisito CrazyGames: usar el locale del SDK (systemInfo.locale) y, si no hay, inglés
+  const loc = (guardadoL || localeSDK || (enCG ? 'en' : navigator.language) || 'en').toLowerCase();
   return loc.startsWith('es') ? 'es' : 'en';   // español si el jugador habla español; si no, inglés
 }
 
@@ -56038,9 +56191,12 @@ function ctx() {
 /* ---------- AJUSTES (se guardan en el navegador) ---------- */
 const AJ = Object.assign({ fx: 0.8, musica: 0.45, vib: true, calidad: 'alta', texto: 1, quieto: false }, (() => { try { return JSON.parse(localStorage.getItem('desvelo_ajustes')) || {}; } catch (e) { return {}; } })());
 function guardarAjustes() { try { localStorage.setItem('desvelo_ajustes', JSON.stringify(AJ)); } catch (e) {} aplicarAjustes(); }
-let GFX = null, GMUS = null;
-function salidaFx() { const A = AC; if (!GFX) { GFX = A.createGain(); GFX.connect(A.destination); } GFX.gain.value = AJ.fx; return GFX; }
-function salidaMus() { const A = AC; if (!GMUS) { GMUS = A.createGain(); GMUS.connect(A.destination); } GMUS.gain.value = AJ.musica * 0.5; return GMUS; }
+let GFX = null, GMUS = null, COMP = null;
+// todo pasa por un compresor suave: ningún sonido queda mucho más fuerte que otro
+function maestro() { const A = AC; if (!COMP) { COMP = A.createDynamicsCompressor(); COMP.threshold.value = -20; COMP.knee.value = 12; COMP.ratio.value = 4; COMP.attack.value = 0.004; COMP.release.value = 0.2; const g = A.createGain(); g.gain.value = 0.9; COMP.connect(g).connect(A.destination); } return COMP; }
+const VOL_ONDA = { sine: 1, triangle: 0.9, square: 0.45, sawtooth: 0.5 };
+function salidaFx() { const A = AC; if (!GFX) { GFX = A.createGain(); GFX.connect(maestro()); } GFX.gain.value = AJ.fx; return GFX; }
+function salidaMus() { const A = AC; if (!GMUS) { GMUS = A.createGain(); GMUS.connect(maestro()); } GMUS.gain.value = AJ.musica * 0.5; return GMUS; }
 /* música de fondo: lo-fi suave generado (sin archivos); se acelera cuando el sueño pasa de 70 */
 const MUS = { sig: 0, paso: 0, bpm: 72 };
 const ACORDES = [[57, 60, 64, 67], [53, 57, 60, 64], [48, 52, 55, 59], [55, 59, 62, 65]];
@@ -56065,7 +56221,7 @@ function sfx(f = 440, d = 0.08, type = 'sine', v = 0.12, slide = 0, delay = 0) {
   const A = ctx(); if (!A) return;
   try {
     const o = A.createOscillator(), g = A.createGain(), t = A.currentTime + delay;
-    o.type = type; o.frequency.setValueAtTime(f, t);
+    o.type = type; o.frequency.setValueAtTime(f, t); v *= VOL_ONDA[type] || 1;
     if (slide) o.frequency.exponentialRampToValueAtTime(f * slide, t + d);
     g.gain.setValueAtTime(0.0001, A.currentTime); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.001, t + d);
     o.connect(g).connect(salidaFx()); o.start(t); o.stop(t + d + 0.02);
@@ -56169,7 +56325,8 @@ function multSueno() {
   if (h <= 0) m *= C.hidratacion.multCero; else if (h < C.hidratacion.bajoDe) m *= C.hidratacion.multBajo;
   if (a >= C.animo.motivadoDesde) m *= C.animo.multMotivado; else if (a < C.animo.bajonDebajoDe) m *= C.animo.multBajon;
   if (S.musica > 0) m *= C.acciones.musica.buff.multSueno;
-  if (S.evento) m *= S.evento.def.multSueno || 1;
+  if (S.evento && (!S.evento.def.soloEnArea || S.area === S.evento.def.area)) m *= S.evento.def.multSueno || 1;
+  if (S.emerg && S.emerg.def.multSueno) m *= S.emerg.def.multSueno;
   m *= areaDef().multSueno;
   if (S.area === 'cama' && S.cama) m *= CONFIG.cama[S.cama].multSueno;
   if (S.area === 'parque') m *= 1 + Math.min(CONFIG.parque.cansancioMax, (S.parqueSeg || 0) / CONFIG.parque.cansancioSeg);   // caminar mucho cansa
@@ -56215,7 +56372,7 @@ function update(dt) {
   const bajaCaf = S.evento && S.evento.def.bajaCafeina != null ? S.evento.def.bajaCafeina : C.cafeina.baja;
   S.bars.cafeina -= bajaCaf * dt;
   S.bars.hidratacion -= (MOD().hidBaja || 1) * C.hidratacion.baja * (S.bars.cafeina > C.cafeina.idealMax ? C.cafeina.multHidAlta : 1) * dt;
-  if (!(S.musica > 0 || (S.evento && S.evento.def.animoNoBaja))) S.bars.animo -= (MOD().animoBaja || 1) * C.animo.baja * dt;
+  if (!(S.musica > 0 || (S.evento && S.evento.def.animoNoBaja && S.area === S.evento.def.area))) S.bars.animo -= (MOD().animoBaja || 1) * C.animo.baja * dt;
   S.bars.animo += areaDef().animoSube * dt;
 
   const b = C.acciones.dulce.bajon;
@@ -56233,12 +56390,15 @@ function update(dt) {
   S.conc = calcConc();
   burbujasUpdate(dt);
   mecanicasUpdate(dt); if (S.fin) return;
-  if (S.area === 'juegos' && S.cambio <= 0 && !(S.banoT > 0) && !S.evento) { platUpdate(dt); if (S.fin) return; }
+  if (S.area === 'juegos' && S.cambio <= 0 && !(S.banoT > 0) && !S.deploy) { platUpdate(dt); if (S.fin) return; }
   if (S.area === 'cama' && S.cama && S.cambio <= 0) { const B = CONFIG.cama[S.cama]; S.bars.animo = clamp(S.bars.animo + B.animoSeg * dt); if (B.concSeg) S.conc = clamp(S.conc + B.concSeg * dt); }
   if (S.area !== 'cama' && S.cama) S.cama = null;
-  if (S.area === 'parque' && S.cambio <= 0 && !(S.banoT > 0) && !S.evento) parqueUpdate(dt); else if (S.parqueSeg) S.parqueSeg = Math.max(0, S.parqueSeg - dt * 0.5);
+  if (S.area === 'parque' && S.cambio <= 0 && !(S.banoT > 0) && !S.deploy) parqueUpdate(dt); else if (S.parqueSeg) S.parqueSeg = Math.max(0, S.parqueSeg - dt * 0.5);
   if (S.evento && S.evento.id === 'deploy') { deployUpdate(dt); if (S.fin) return; }
-  if (S.cambio <= 0 && !(S.banoT > 0)) {
+  emergUpdate(dt);
+  if (S.evento && S.evento.id === 'maraton' && S.area === 'tv' && S.cambio <= 0 && !(S.banoT > 0)) S.tvEvento = (S.tvEvento || 0) + dt;
+  // regla de Jorge: con el celular en la mano o en el baño no avanza lo importante (leer, estudiar, tickets, videos)
+  if (S.cambio <= 0 && !(S.banoT > 0) && !ocupadoCel()) {
     const inc = areaDef().progreso.porSeg * (S.conc / 100) * dt * (S.area === 'internet' && S.ventanas.length ? 0 : 1) * (S.area === 'internet' ? MOD().internetLento || 1 : 1);
     S.progreso[S.area] += inc;
     if (S.evento && S.evento.id === 'examen' && S.area === 'estudio') S.paginasEvento += inc;
@@ -56267,14 +56427,15 @@ function irArea(a, forzado = false) {
   if (!S || S.fin || a === S.area) return false;
   if (M.panel) panelCerrar('x');
   if (!forzado) {
-    if (S.evento) { toast('Termina el evento primero'); return false; }
     if (S.cambio > 0) return false;
     if (S.banoT > 0) { toast('Está en el baño 🚽'); return false; }
     if (areaBloqueada(a)) { toast(`${CONFIG.areas.lista[a].icono} ${CONFIG.areas.lista[a].nombre}: se abre en el nivel ${CONFIG.desbloqueo[LLAVE_AREA[a]]}`); return false; }
   }
   if (S.area === 'parque') limpiarPeligros();
   S.areaDesde = S.area; S.area = a; S.cambio = CONFIG.areas.cambioSeg;
-  fundido(a === 'parque' || S.areaDesde === 'parque');
+  const escalera = pisoDe(a) !== pisoDe(S.areaDesde);
+  fundido(a === 'parque' || S.areaDesde === 'parque' || escalera);
+  if (escalera) setTimeout(() => toast(pisoDe(a) === 2 ? '🪜 Subes al piso 2' : '🪜 Bajas al piso 1'), 150);
   S.lock = Math.max(S.lock, CONFIG.areas.cambioSeg); S.anim = null;
   $('phoneMenu').classList.add('hide');
   sonar('pasos');
@@ -56308,9 +56469,9 @@ function iniciarEvento(id) {
   const def = CONFIG.eventos.lista[id];
   const dur = Math.min(def.duracion, NIV().segundos * CONFIG.eventos.duracionMaxFraccion);
   S.evento = { id, def, rest: dur, ult: S.real };
-  S.ultimoEvento = id; S.paginasEvento = 0; S.eventosHechos++;
+  S.ultimoEvento = id; S.paginasEvento = 0; S.tvEvento = 0; S.eventosHechos++;
   if (id === 'examen') S.examenVisto = true;
-  irArea(def.area, true);
+  // ya no se traslada a la fuerza: el jugador sigue donde está (el deploy se hace desde cualquier lugar; examen y maratón se aprovechan en su área)
   $('card').classList.add('hide');
   toast(def.nombre);
   if (id === 'deploy') iniciarDeploy(dur);
@@ -56324,7 +56485,7 @@ function terminarEvento() {
     else { aplicar(def.rollback); toast('⏪ Rollback: el deploy no alcanzó 😩'); sonar('falla'); }
     S.deploy = null;
   }
-  if (ev.id === 'maraton') medalla = S.bars.sueno < def.medallaSuenoMenorA;
+  if (ev.id === 'maraton') medalla = S.bars.sueno < def.medallaSuenoMenorA && (S.tvEvento || 0) >= def.medallaVerSeg;
   S.eventosSuperados++;
   if (medalla) { S.medallas.push(def.nombre); toast('🏅 ¡Medalla!'); sfx(988, 0.15, 'triangle', 0.12); sfx(1319, 0.25, 'triangle', 0.12, 1, 0.15); }
   else if (ev.id !== 'deploy') toast('Evento superado');
@@ -56374,7 +56535,7 @@ function usarAccion(id, btn) {
   if (id === 'nevera' && !M.sinDOM) return abrirNevera();
   if (id === 'libro') { if (!M.sinDOM) return abrirLibro(); S.progreso.estudio += 3; ponerEspera(id); contar(id); return; }
   if (id === 'celular') {
-    if (CONFIG.SUPUESTOS.celularElige) { $('phoneMenu').classList.remove('hide'); animar('celularMira', 999); sonar('celular'); return; }
+    if (CONFIG.SUPUESTOS.celularElige) { telAbrir(); return; }
     const ops = Object.keys(a.opciones);
     return usarCelular(ops[Math.floor(Math.random() * ops.length)]);
   }
@@ -56500,10 +56661,15 @@ function caja(w, h, d, c, borde = true) {
 }
 // marca lo que es "de la casa" en un área (se esconde en la oficina) y crea el grupo de la versión oficina
 function marcarCasa(g, keep) { g.userData.decorCasa = g.children.filter(c => !keep.includes(c)); const o = new THREE.Group(); o.visible = false; g.add(o); g.userData.decorOfi = o; return o; }
-function lienzo(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; return [c, x]; }
+function lienzo(w, h, esc) {
+  // calidad: los lienzos se dibujan a 2–4× su tamaño lógico y se filtran suave (antes eran pixel art de 64 px y se veían borrosos/escalonados)
+  esc = esc || Math.max(1, Math.min(4, Math.round(512 / Math.max(w, h))));
+  const c = document.createElement('canvas'); c.width = w * esc; c.height = h * esc; c._esc = esc; const x = c.getContext('2d'); x.scale(esc, esc); x.imageSmoothingEnabled = esc > 1; return [c, x];
+}
 function texDe(c, pixel = true) {
   const t = new THREE.CanvasTexture(c);
-  if (pixel) { t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; }
+  if (pixel && c._esc === 1) { t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; }
+  else { t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); }
   t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 function circ(x, cx, cy, r, fill) { x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fillStyle = fill; x.fill(); }
@@ -56537,7 +56703,7 @@ function pila({ n, px = 24, w, h, dibujar }) {
   const g = new THREE.Group(); g.userData.capas = [];
   const geo = new THREE.PlaneGeometry(w, w);
   for (let i = 0; i < n; i++) {
-    const [c, x] = lienzo(px, px);
+    const [c, x] = lienzo(px, px, 1);
     dibujar(x, i, n, px);
     if (i < n - 1) suavizarBorde(x, px);   // sin contorno negro en capas intermedias: evita las rayas al verlo de lado
     const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: texDe(c), alphaTest: 0.5, side: THREE.DoubleSide }));
@@ -57101,7 +57267,7 @@ function escritorio(g) {
   marcarCasa(g, [taza, bol, tv, luz]);
 }
 // JUEGOS (rincón gamer con consola y pantalla grande)
-const [platC, platX] = lienzo(192, 108); const platT = texDe(platC);
+const [platC, platX] = lienzo(192, 108, 1); const platT = texDe(platC);
 {
   const g = new THREE.Group(); g.position.x = CONFIG.areas.lista.juegos.x; scene.add(g); AREA_G.juegos = g;
   // puff
@@ -57723,7 +57889,7 @@ const HS_ICONO = { telefono: '📱' };
   const sc = $('scene');
   for (const id of ORDEN_HS) {
     const b = document.createElement('button'); b.className = 'hs hide'; b.dataset.id = id;
-    b.innerHTML = `<span class="ring"></span><span class="emo">${icoDe(id)}</span><span class="cdt"></span><span class="ef"></span>`;
+    b.innerHTML = `<span class="ring"></span><span class="emo">${icoDe(id)}</span><span class="cdt"></span><span class="ef"></span><span class="tecla"></span>`;
     b.style.setProperty('--c', efColor(id)); b.querySelector('.ef').textContent = efEtiqueta(id); b._lang = LANG;
     b._ct = b.querySelector('.cdt');
     b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); tocarObjeto(id); });
@@ -57740,6 +57906,7 @@ const HS_ICONO = { telefono: '📱' };
 })();
 function tocarObjeto(id) {
   if (!S || S.fin) return;
+  if (id === 'libro' && (ocupadoCel() || S.banoT > 0)) { toast('📵 Suelta el celular para leer'); sfx(140, 0.07, 'square', 0.06); return; }
   const o = AREA_G[S.area].userData.obj && AREA_G[S.area].userData.obj[id];
   if (o) o.userData.bump = 0.25;
   const b = HS[id]; b.classList.remove('press'); void b.offsetWidth; b.classList.add('press');
@@ -57759,7 +57926,7 @@ function abrirTelefono() {
   const st = estadoTelefono();
   if (st !== 'ok') { const b = HS.telefono; b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); sfx(140, 0.07, 'square', 0.06); if (st === 'bloq') toast(`El celular se desbloquea en el nivel ${CONFIG.desbloqueo.celular}`); return; }
   if (!CONFIG.SUPUESTOS.celularElige && estadoBoton('celular') === 'ok') { const ops = Object.keys(CONFIG.acciones.celular.opciones); return usarCelular(ops[Math.floor(Math.random() * ops.length)]); }
-  $('phoneMenu').classList.remove('hide'); animar('celularMira', 999); sonar('celular');
+  telAbrir();
 }
 function estadoTelefono() {
   const a = estadoBoton('celular'), b = estadoBoton('llamar');
@@ -57816,7 +57983,8 @@ let ORDEN_AREAS = [];
 // distribución de la casa según la noche (la noche 1 es la original; desde la 2 cambia)
 function aplicarDistribucion(n) {
   const A = CONFIG.areas, D = nivDef(n).secreto ? A.distribuciones[0] : A.distribuciones[n % A.distribuciones.length];
-  D.forEach((a, i) => { A.lista[a].x = A.puestos[i]; if (AREA_G[a]) AREA_G[a].position.x = A.puestos[i]; });
+  if (esDosPisos(n)) { const P = { ...CONFIG.dosPisos.piso1, ...CONFIG.dosPisos.piso2 }; for (const a in P) { A.lista[a].x = P[a]; if (AREA_G[a]) AREA_G[a].position.x = P[a]; } }
+  else D.forEach((a, i) => { A.lista[a].x = A.puestos[i]; if (AREA_G[a]) AREA_G[a].position.x = A.puestos[i]; });
   try { sirena.position.x = A.lista.internet.x - 0.55; } catch (e) {}
   ORDEN_AREAS = Object.keys(A.lista).sort((a, b) => A.lista[a].x - A.lista[b].x);
 }
@@ -57864,6 +58032,9 @@ function ubicarPuntos(dt) {
     }
   }); }
   vis.forEach(b => { b.style.transform = `translate(${b._x}px, ${b._y}px) translate(-50%, -100%)`; });
+  // teclado: 1–9 según la posición en pantalla (de izquierda a derecha), solo íconos disponibles en este nivel
+  M.teclas = vis.filter(b => !b.classList.contains('bloq')).sort((a, b) => a._x - b._x).map(b => b.dataset.id);
+  vis.forEach(b => { const i = M.teclas.indexOf(b.dataset.id), tx = i >= 0 && i < 9 ? String(i + 1) : ''; const el = b.lastChild; if (el._t !== tx) { el._t = tx; el.textContent = tx; } });
   // atención sobre la cabeza
   const ac = $('atenCab');
   if (S.cambio <= 0) { const p = proyectar(cabeza, 1.15, {}); p.y = Math.max(u * 5, p.y); ac.style.transform = `translate(${p.x}px, ${p.y}px) translate(-50%, -100%)`; ac.classList.remove('hide'); } else ac.classList.add('hide');
@@ -58176,8 +58347,9 @@ function renderHUD(dt) {
   app.style.setProperty('--sh', (2 + clamp((S.bars.cafeina - 81) / 19, 0, 1) * 5) + 'px');
   if (enTemblor()) { S.sigLatido -= dt; if (S.sigLatido <= 0) { S.sigLatido = 0.5; sonar('latido'); } }
   const pill = $('evPill');
-  if (S.evento) { pill.classList.remove('hide'); pill.textContent = `${S.evento.def.nombre} · ${Math.ceil(S.evento.rest)} s`; } else pill.classList.add('hide');
-  const pa = areaDef().progreso; $('meta').textContent = `${pa.nombre.split(' ')[0]} ${Math.floor(S.progreso[S.area])}`;
+  if (S.evento) { const ev = S.evento, lejos = ev.id !== 'deploy' && S.area !== ev.def.area; pill.classList.remove('hide'); pill.classList.toggle('ir', lejos);
+    pill.textContent = `${T(ev.def.nombre)} · ${Math.ceil(ev.rest)} s` + (lejos ? ` · ${T('Ir')} ${CONFIG.areas.lista[ev.def.area].icono} ➜` : ''); } else pill.classList.add('hide');
+  const pa = areaDef().progreso; $('meta').textContent = `${pa.nombre.split(' ')[0]} ${Math.floor(S.progreso[S.area])}` + (ocupadoCel() || S.banoT > 0 ? ' ⏸' : '');
   // párpados de pantalla y parpadeo negro
   const tt = clamp((sueno - C.caras.cabecea) / (100 - C.caras.cabecea), 0, 1);
   $('lidTop').style.height = $('lidBot').style.height = (tt * 30) + '%';
@@ -58207,8 +58379,9 @@ function renderHUD(dt) {
   // flechitas de área
   [['izq', -1], ['der', 1]].forEach(([k, d]) => {
     const a = vecina(d), f = flechas[k];
-    f.classList.toggle('hide', !a || S.cambio > 0);
-    if (a) { const L = CONFIG.areas.lista[a]; f.querySelector('.fl').textContent = `${L.icono} ${L.nombre}`; f.classList.toggle('off', areaBloqueada(a) || !!S.evento); }
+    f.classList.toggle('hide', !a || S.cambio > 0 || S.banoT > 0);
+    if (a) { const L = CONFIG.areas.lista[a], dp = pisoDe(a) - pisoDe(S.area); f.querySelector('.fl').textContent = (dp > 0 ? '⬆️ ' : dp < 0 ? '⬇️ ' : '') + `${L.icono} ${T(L.nombre)}`; f.classList.toggle('off', areaBloqueada(a));
+      const E = S.emerg; f.classList.toggle('emerg', !!E && E.lugar !== S.area && Math.sign(CONFIG.areas.lista[E.lugar].x - CONFIG.areas.lista[S.area].x) === d); }
   });
 }
 
@@ -58232,9 +58405,10 @@ function banoPorAccion(id) {
 }
 function irBano() {
   const B = CONFIG.mecanicas.bano;
-  if (!S || S.fin || S.banoT > 0 || S.cambio > 0) return;
-  if (S.evento && S.vejiga < B.urgenteDesde) { toast('Aguanta hasta que termine el evento'); return; }
+  if (!S || S.fin || S.banoT > 0) return;
   if (S.vejiga < B.puedeDesde) { toast('Todavía no tiene ganas'); return; }
+  if (S.cambio > 0) { S.banoPend = true; return; }   // va apenas termine de caminar
+  S.banoPend = false; if (M.panel) panelCerrar('x');
   S.banoT = B.viajeSeg; S.lock = Math.max(S.lock, B.viajeSeg); S.anim = null; S.vejiga = 0;
   $('phoneMenu').classList.add('hide');
   aplicar(B.alVolver); toast('🚶 Fue al baño… caminar lo despierta un poco'); sonar('pasos');
@@ -58278,6 +58452,7 @@ function cerrarVentana(v) {
   if (!S.ventanas.length) toast('Antivirus: limpio ✅');
 }
 function limpiarExtras() {
+  if (typeof limpiarEmergencia === 'function') try { limpiarEmergencia(); } catch (e) {}
   document.querySelectorAll('.popup,.espanto').forEach(e => e.remove());
   if (S) { S.ventanas = []; (S.sustos || []).forEach(s => s.obj.visible = false); S.sustos = []; }
   cerrarDeploy();
@@ -58289,12 +58464,13 @@ function mecanicasUpdate(dt) {
   const K = CONFIG.mecanicas;
   const quieto = S.cambio <= 0 && !(S.banoT > 0);
   if (S.banoT > 0) { S.banoT -= dt; if (S.banoT <= 0) toast('Volvió del baño 🧻'); }
+  if (S.banoPend && S.cambio <= 0 && !(S.banoT > 0)) irBano();
   if (mecActiva(K.bano)) {
     S.vejiga = clamp(S.vejiga + K.bano.sube * mecFuerza(K.bano) * dt);
     if (S.vejiga >= K.bano.urgenteDesde && !(S.banoT > 0)) {
-      if (S.aguante === 0) { toast('¡Tiene que ir al baño YA! 🚽'); sonar('virus'); vib([40, 40, 40]); }
+      // opcional: si no va, solo pierde concentración mientras aguante (ya no se orina ni pierde la noche)
+      if (S.aguante === 0) { toast('Tiene muchas ganas: sin ir al baño pierde concentración 🚽'); sonar('aparece'); vib([40, 40, 40]); }
       S.aguante += dt;
-      if (S.aguante >= K.bano.aguantaSeg) { orinarse(); if (S.fin) return; }
     } else S.aguante = 0;
   }
   if (mecActiva(K.olvido)) {
@@ -58313,7 +58489,7 @@ function mecanicasUpdate(dt) {
 function chip(txt, cls = '') { return `<span class="chip ${cls}">${txt}</span>`; }
 function mecanicasHUD() {
   const K = CONFIG.mecanicas; let h = '';
-  if (mecActiva(K.bano) && S.aguante > 0) h += chip(`🚽 ¡Aguanta ${Math.ceil(K.bano.aguantaSeg - S.aguante)} s!`, 'mal');
+  if (mecActiva(K.bano) && S.aguante > 0) h += chip(`🚽 100% · −${-K.bano.conc}% 🧠`, 'mal');
   else if (mecActiva(K.bano)) h += chip(`🚽 ${Math.round(S.vejiga)}%`, S.vejiga >= K.bano.urgenteDesde ? 'mal' : S.vejiga >= K.bano.avisoDesde ? 'ojo' : '');
   if (mecActiva(K.olvido) && S.area === 'tv') h += chip(S.tvSeg >= K.olvido.tvSegAntes ? '💭 ¡Olvidando lo estudiado!' : `💭 Olvida en ${Math.ceil(K.olvido.tvSegAntes - S.tvSeg)} s`, S.tvSeg >= K.olvido.tvSegAntes ? 'mal' : 'ojo');
   if (mecActiva(K.virus) && S.ventanas.length) h += chip(`🦠 Cierra ${S.ventanas.length} ventana${S.ventanas.length > 1 ? 's' : ''}`, 'mal');
@@ -58498,7 +58674,7 @@ function fallarIncidente(inc) {
 }
 function deployUpdate(dt) {
   const d = S.deploy, D = CONFIG.eventos.lista.deploy; if (!d) return;
-  if (S.area === 'internet' && S.cambio <= 0 && !(S.banoT > 0)) ritmoUpdate(dt);
+  if (S.cambio <= 0 && !(S.banoT > 0) && !ocupadoCel()) ritmoUpdate(dt);
   d.sigSirena -= dt; if (d.sigSirena <= 0) { d.sigSirena = 1.6; sonar('sirena'); }
   if (d.prog >= 100) { d.prog = 100; d.ok = true; terminarEvento(); }
 }
@@ -58514,7 +58690,7 @@ function deployHUD() {
   bar.querySelector('.pct').textContent = Math.floor(d.prog) + '%';
   const r = Math.max(0, S.evento.rest); bar.querySelector('.t').textContent = `⏱ ${Math.floor(r / 60)}:${String(Math.floor(r % 60)).padStart(2, '0')}`;
   bar.querySelectorAll('.pasos span').forEach((s, i) => { s.className = i < paso ? 'ok' : i === paso ? 'ya' : ''; });
-  bar.querySelector('.aviso').textContent = S.area !== 'internet' ? '¡Vuelve al computador!' : S.conc < 40 ? 'Sin foco es más difícil acertar' : '';
+  bar.querySelector('.aviso').textContent = S.banoT > 0 ? 'En pausa mientras está en el baño' : ocupadoCel() ? 'En pausa mientras usa el celular' : S.conc < 40 ? 'Sin foco es más difícil acertar' : '';
   ritmoHUD();
 }
 function deploy3d(t) {
@@ -58856,7 +59032,7 @@ function platDibujar() {
   const vis = $('platCanvas').getContext('2d'); vis.imageSmoothingEnabled = false; vis.drawImage(platC, 0, 0);
 }
 function platHUD() {
-  const enJuego = S.area === 'juegos' && S.cambio <= 0 && !(S.banoT > 0) && !S.evento;
+  const enJuego = S.area === 'juegos' && S.cambio <= 0 && !(S.banoT > 0) && !S.deploy;
   $('plat').classList.toggle('hide', !enJuego);
   control.visible = S.area === 'juegos' && S.cambio <= 0;
   if (enJuego) { platDibujar(); const r = $('plat').getBoundingClientRect(), sr = $('scene').getBoundingClientRect(); M.excluir = { x0: r.left - sr.left, y0: r.top - sr.top, x1: r.right - sr.left, y1: r.bottom - sr.top, lado: 'abajo' }; }
@@ -59009,7 +59185,7 @@ function fin(razon) {
     (S.olvidadas >= 1 ? `<span>💭 Páginas olvidadas</span><span>${Math.round(S.olvidadas)}</span>` : '') +
     (NIV().eventos ? `<span>Medallas</span><span>${S.medallas.length ? '🏅'.repeat(S.medallas.length) : '—'}</span>` : '') +
     `<span>Más usada</span><span>${masUsada}</span>`;
-  const comp = CONFIG.compartir.activo;   // también al perder: comparte hasta qué hora aguantaste
+  const comp = CONFIG.compartir.activo && !M.sdk && !/(^|\.)crazygames\./.test(location.hostname);   // en CrazyGames no hay enlaces a redes (regla de promoción externa)   // también al perder: comparte hasta qué hora aguantaste
   $('finRecord').classList.toggle('hide', !(razon === 'ganaste' && S.nuevoRecord));
   $('btnCompartir').textContent = razon === 'ganaste' ? '📣 Compartir' : '📣 Compartir cuánto duré';
   $('btnCompartir').classList.toggle('hide', !comp); $('btnCompartir').classList.toggle('brilla', !!S.nuevoRecord);
@@ -59111,7 +59287,7 @@ function empezar(n = nivelSel) {
   limpiarBurbujas(); limpiarExtras();
   S = nuevoEstado(n);
   ambienteTerror(!!nivDef(n).secreto); pj.visible = true; charco.visible = false;
-  aplicarDistribucion(n); ponerEscenario(escenarioDe(n)); ponerEscritorio(n); limpiarPeligros(); M.enBano = false; M.pista = null; $('coach').classList.add('hide'); $('mapa').classList.add('hide');
+  aplicarDistribucion(n); ponerEscenario(escenarioDe(n)); ponerEscritorio(n); ponerDosPisos(esDosPisos(n)); limpiarEmergencia(); limpiarPeligros(); M.enBano = false; M.pista = null; $('coach').classList.add('hide'); $('mapa').classList.add('hide'); mostrarControles();
   finAnim = null;
   $('scene').classList.remove('apagon'); $('powerOff').classList.add('hide'); app.classList.remove('rojo', 'descarga');
   cuerpo.rotation.set(0, 0, 0); cabeza.rotation.set(0, 0, 0);
@@ -59135,7 +59311,7 @@ function pintarNiveles(animar = false) {
   pintarUnlock();
   const iS = CONFIG.niveles.length;
   if (!(nivelSel === iS && g.secreto)) nivelSel = Math.min(nivelSel, g.max);
-  if (M.tab == null) M.tab = nivelSel >= 10 ? 1 : 0;
+  if (M.tab == null) M.tab = nivelSel >= 20 && nivelSel < CONFIG.niveles.length ? 2 : nivelSel >= 10 ? 1 : 0;
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', +b.dataset.t === M.tab));
   cont.classList.toggle('entra', animar);
   const desde = M.tab * 10;
@@ -59165,7 +59341,7 @@ function pintarNiveles(animar = false) {
     const nn = nivelSel + 1;
     for (const k in dl) if (dl[k] === nn && nn > 1) novedades.push({ dulce: '🍩 Dulces', celular: '📱 Celular', crispetas: '🍿 Crispetas', canal: '📺 Canales', areaTV: '📺 Sala de TV', llamar: '📞 Llamar', energizante: '⚡ Energizante', areaJuegos: '🎮 Juegos', areaCocina: '🍳 Cocina', nevera: '🧊 Nevera', areaParque: '🌳 Parque' }[k] || k);
     const M0 = CONFIG.mecanicas; for (const k in M0) if (M0[k].desdeNivel === nn) novedades.push({ bano: '🚽 Baño', olvido: '💭 Olvidar por la TV', virus: '🦠 Virus' }[k] || k);
-    const lugar = N.secreto ? '👁 ???' : esc === 'oficina' ? '🏢 ' + T('Oficina') : '🏠 ' + T('Casa');
+    const lugar = N.secreto ? '👁 ???' : esDosPisos(nivelSel) ? T('🏠 Casa de 2 pisos') + (N.emergencias ? ` · ${T('🚨 Emergencias')}: ${N.emergencias}` : '') : esc === 'oficina' ? '🏢 ' + T('Oficina') : '🏠 ' + T('Casa');
     const ev = N.eventos || 0;
     $('nivInfo').innerHTML = `<div class="lugarN">${lugar}</div><p class="desc">${T(N.nuevo || '')}</p>` +
       (novedades.length ? `<div class="nuevoN"><b>${T('Se estrena')}:</b> ${novedades.map(x => T(x)).join(' · ')}</div>` : '') +
@@ -59204,7 +59380,8 @@ const LEY_ES = `<h3>¿Cómo se juega?</h3>
     <div class="fila"><span>💧</span><div><b>Agua</b>: con sed (menos de 25) el sueño sube más rápido.</div></div>
     <div class="fila"><span>🙂</span><div><b>Ánimo</b>: alto ayuda; con bajón (menos de 30) el sueño sube más rápido.</div></div>
     <div class="fila"><span>🧠</span><div><b>Atención</b>: el anillo de arriba. Si baja de 40%, pierde el foco: toca las burbujas para recuperarlo.</div></div>
-    <div class="fila"><span>👆</span><div>Toca los <b>objetos</b> para usarlos. La cifra encima dice qué hacen. Las flechas de abajo cambian de lugar.</div></div>`;
+    <div class="fila"><span>👆</span><div>Toca los <b>objetos</b> para usarlos. La cifra encima dice qué hacen. Las flechas de abajo cambian de lugar.</div></div>
+    <div class="fila"><span>⌨️</span><div><b>Teclado</b>: <b>1–9</b> usan los objetos (el número aparece en cada uno), <b>← →</b> o <b>A D</b> cambian de lugar, <b>P</b> pausa, <b>M</b> sonido.</div></div>`;
 const LEY_EN = `<h3>How to play</h3>
     <p class="meta">Stay awake until the goal time. If <b>sleep</b> reaches 100, they fall asleep and you lose.</p>
     <div class="fila"><span>💤</span><div><b>Sleep</b>: keep it <b class="ok">low</b>. Coffee, energy drinks and candy lower it.</div></div>
@@ -59212,7 +59389,8 @@ const LEY_EN = `<h3>How to play</h3>
     <div class="fila"><span>💧</span><div><b>Water</b>: when thirsty (under 25) sleep rises faster.</div></div>
     <div class="fila"><span>🙂</span><div><b>Mood</b>: high mood helps; in a slump (under 30) sleep rises faster.</div></div>
     <div class="fila"><span>🧠</span><div><b>Focus</b>: the ring at the top. Under 40% you lose focus: tap the bubbles to get it back.</div></div>
-    <div class="fila"><span>👆</span><div>Tap <b>objects</b> to use them. The number above shows what they do. The arrows at the bottom change rooms.</div></div>`;
+    <div class="fila"><span>👆</span><div>Tap <b>objects</b> to use them. The number above shows what they do. The arrows at the bottom change rooms.</div></div>
+    <div class="fila"><span>⌨️</span><div><b>Keyboard</b>: <b>1–9</b> use objects (the number shows on each one), <b>← →</b> or <b>A D</b> change rooms, <b>P</b> pause, <b>M</b> sound.</div></div>`;
 ponerIdioma(idiomaInicial(null)); aplicarAjustes();
 iniciarSDK().finally(arranqueDirecto);
 
@@ -59227,11 +59405,12 @@ $('scene').addEventListener('pointermove', e => { if (e.pointerType !== 'mouse')
 
 /* ---------- menú del celular ---------- */
 document.querySelectorAll('#phoneMenu button[data-op]').forEach(b => b.addEventListener('pointerdown', e => {
-  e.preventDefault(); if (b.classList.contains('off')) return;
-  if (b.dataset.op === 'llamar') { $('phoneMenu').classList.add('hide'); if (S && S.anim && S.anim.tipo === 'celularMira') S.anim = null; usarAccion('llamar', null); }
-  else usarCelular(b.dataset.op);
+  e.preventDefault(); e.stopPropagation(); if (b.classList.contains('off')) { b.animate([{ transform: 'translateX(-5px)' }, { transform: 'translateX(5px)' }, { transform: 'none' }], 200); sfx(140, 0.07, 'square', 0.06); return; }
+  if (b.dataset.op === 'llamar') llamarContactos(); else usarCelular(b.dataset.op);
 }));
-$('pmClose').addEventListener('pointerdown', e => { e.preventDefault(); $('phoneMenu').classList.add('hide'); if (S && S.anim && S.anim.tipo === 'celularMira') S.anim = null; });
+$('pmClose').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); telCerrar(); });
+$('phoneMenu').addEventListener('pointerdown', e => { if (e.target === $('phoneMenu')) { e.preventDefault(); telCerrar(); } });
+$('llColgar').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); if (M.llam) { sonar('click'); llamFin(true); } });
 $('btnJugar').addEventListener('click', () => empezar(nivelSel));
 $('btnOtra').addEventListener('click', () => { const g = guardadoVista(); if (S.fin === 'ganaste' && S.nivel < CONFIG.niveles.length - 1) nivelSel = Math.min(S.nivel + 1, g.max); empezar(nivelSel); });
 $('btnMenu').addEventListener('click', () => { $('final').classList.add('hide'); M.tab = null; pintarNiveles(true); $('inicio').classList.remove('hide'); });
@@ -59244,7 +59423,7 @@ let last = performance.now();
 function ajustar() {
   // en pantallas apaisadas bajas (iframe de 510 px de alto en CrazyGames) la unidad no baja de ~6.3 px para que el texto se lea
   const ancho = app.clientWidth, alto = app.clientHeight;
-  app.style.setProperty('--u', (alto > ancho ? alto / 100 : Math.max(alto / 100, Math.min(7.4, ancho / 58))) + 'px');
+  app.style.setProperty('--u', (alto > ancho ? alto / 100 : Math.max(alto / 100, Math.min(7.4, ancho / 58, alto / 68))) + 'px');   // iframe 800×450: unidad ~6.6 px para que todo quepa
   const r = $('scene').getBoundingClientRect();
   M.w = r.width; M.h = r.height;
   renderer.setSize(r.width, r.height, false); camera.aspect = r.width / Math.max(1, r.height); camera.fov = Math.max(40, 2 * Math.atan(Math.tan(CONFIG.camara.anchoGrados * Math.PI / 360) / camera.aspect) * 180 / Math.PI); camera.updateProjectionMatrix();
@@ -59320,13 +59499,13 @@ function limpiarPeligros() {
 
 /* ---------- PLANO: ir directo a cualquier lugar ---------- */
 function abrirMapa() {
-  if (!S || S.fin || S.evento) { if (S && S.evento) toast('Termina el evento primero'); return; }
+  if (!S || S.fin) return;
   const cont = $('mapaLista'); cont.innerHTML = '';
   ORDEN_AREAS.forEach((a, i) => {
     const L = CONFIG.areas.lista[a], bloq = areaBloqueada(a), aqui = a === S.area;
     const b = document.createElement('button'); b.className = 'lugar' + (aqui ? ' aqui' : '') + (bloq ? ' bloq' : '') + (a === 'parque' ? ' afuera' : '');
     b.style.setProperty('--i', i);
-    b.innerHTML = `<span class="ic">${bloq ? '🔒' : L.icono}</span><b>${T(L.nombre)}</b><small>${aqui ? T('Estás aquí') : bloq ? `${T('Nivel')} ${CONFIG.desbloqueo[LLAVE_AREA[a]]}` : ''}</small>`;
+    b.innerHTML = `<span class="ic">${bloq ? '🔒' : L.icono}</span><b>${T(L.nombre)}</b><small>${S && esDosPisos(S.nivel) && a !== 'parque' ? `${T('Piso')} ${pisoDe(a)} · ` : ''}${aqui ? T('Estás aquí') : bloq ? `${T('Nivel')} ${CONFIG.desbloqueo[LLAVE_AREA[a]]}` : ''}</small>`;
     b.addEventListener('click', () => { if (aqui) return cerrarMapa(); if (bloq) { toast(`${L.icono} ${L.nombre}: se abre en el nivel ${CONFIG.desbloqueo[LLAVE_AREA[a]]}`); return; } cerrarMapa(); irArea(a); });
     cont.appendChild(b);
   });
@@ -59418,6 +59597,7 @@ function pistaUpdate(dt) {
   const w = t.offsetWidth, m = 8; t.style.marginLeft = `${Math.min(ra.width - m - (x + w / 2), Math.max(m - (x - w / 2), 0))}px`;
 }
 function coachUpdate(dt) {
+  $('saltarTuto').classList.toggle('hide', !M.coach || !S || !!S.fin);
   const c = M.coach, el = $('coach'); if (!c || !S || S.fin || S.nivel !== 0) { if (M.coach && S && S.nivel !== 0) M.coach = null; return pistaUpdate(dt); }
   const P = COACH[c.paso]; if (!P) { el.classList.add('hide'); M.coach = null; try { almacen().setItem('desvelo_leyenda', '1'); } catch (e) {} toast('¡Listo! Aguanta hasta las 11:00 pm 💪'); return; }
   c.t += dt;
@@ -59439,9 +59619,10 @@ function loop(now) {
     if (M.pausa) { renderer.render(scene, camera); }
     else if (S && !S.fin) {
       if (S.slow > 0) { S.slow -= dt; dt *= CONFIG.casi.escala; }
+      if (!$('phoneMenu').classList.contains('hide') || M.llam) { telUpdate(dt); dt *= CONFIG.panelLento; }
       if (M.panel) { panelUpdate(dt); dt *= CONFIG.panelLento; }
       update(dt);
-      if (!S.fin) { renderHUD(dt); render3d(dt); coachUpdate(dt); musicaUpdate(); } else renderFin(dt);
+      if (!S.fin) { renderHUD(dt); render3d(dt); emergHUD(M.t); coachUpdate(dt); musicaUpdate(); } else renderFin(dt);
     } else if (S && S.fin) renderFin(dt);
     else { // menú: la escena gira suave de fondo
       M.t += dt; camera.position.set(Math.sin(M.t * 0.2) * 1.2, 2.6, 4.4); camera.lookAt(0, 1.4, 0.3);
@@ -59452,6 +59633,8 @@ function loop(now) {
   }
   requestAnimationFrame(loop);
 }
+// texturas que se redibujan cada cuadro: sin mipmaps (más livianas al subirlas a la GPU)
+[cieloT, tvT, pcT, relT, desT, caraT].forEach(t => { if (t && t.minFilter !== THREE.NearestFilter) { t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; } });
 // cara inicial y menú
 dibujarCara({ lid: 0, px: 0, py: 4, pr: 12, ojeras: 0, mejillas: true, boca: 'sonrisa', bocaAbre: 0, cejas: 'arriba', sudor: false, feliz: false, ojosX: false });
 pj.position.set(0, 0, 0); PR.cadera.rotation.x = PL.cadera.rotation.x = -1.45; PR.rodilla.rotation.x = PL.rodilla.rotation.x = 1.45;
@@ -59465,7 +59648,351 @@ requestAnimationFrame(loop);
 // acceso para pruebas automáticas
 $('btnBano').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); irBano(); });
 Object.assign(window, { abrirNevera, abrirLibro, panelCerrar, imagenCompartir, abrirMapa, abrirPausa, ponerEscenario, ponerEscritorio, ponerIdioma, abrirLeyenda, arreglarTodo: () => { M.ritmoAuto = true; if (S && S.deploy) S.deploy.auto = true; }, cerrarLeyenda, ritmoTocar, M, iniciarEvento, irBano, cerrarVirus: () => S && S.ventanas.slice().forEach(cerrarVentana), alumbrarTodos: () => S && S.sustos.slice().forEach(alumbrar), CONFIG_SECRETO: () => CONFIG.secreto, reventarTodas: () => S && S.burbujas.slice().forEach(reventar), tocarObjeto, CONFIG, update, empezar, usarAccion, usarCelular, estadoBoton, botones, horaTxt, minutos, irArea, render3d, renderHUD, fin });
+Object.assign(window, { emergTocarPub: o => emergTocar(o), irArea, CONFIG, empezar, nuevaEmergenciaPub: id => { S.ultimaEm = null; const L = CONFIG.emergencias.lista; const k = Object.keys(L); const r = Math.random; Math.random = () => k.indexOf(id) / k.length + 0.001; try { nuevaEmergencia(); } finally { Math.random = r; } } });
 Object.defineProperty(window, 'S', { get: () => S, configurable: true });
+
+
+/* ---------- CALIDAD (guías de CrazyGames) ----------
+   - Teclado: 1–9 usan los objetos visibles (de izquierda a derecha), ←/→ o A/D cambian de lugar (por posición física:
+     en AZERTY las mismas teclas Q/D), P pausa, M sonido, Enter confirma en menús. No se usa Escape (cierra pantalla completa).
+   - Overlay de controles al empezar (solo en computador) y también dentro de la pausa.
+   - Tutorial de la noche 1 saltable. */
+const PUNTERO_FINO = matchMedia('(pointer:fine)').matches;
+if (PUNTERO_FINO) app.classList.add('conTeclado');
+addEventListener('pointerdown', e => { if (e.pointerType === 'touch') app.classList.remove('conTeclado'); else if (e.pointerType === 'mouse') app.classList.add('conTeclado'); }, true);
+function visible(id) { const el = $(id); return el && !el.classList.contains('hide'); }
+function pulsar(el) { if (el && !el.classList.contains('hide')) el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, pointerType: 'mouse' })); }
+addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  const c = e.code;
+  app.classList.add('conTeclado');
+  if (c === 'KeyM') { $('mute').click(); return; }
+  if (visible('leyenda')) { if (c === 'Enter' || c === 'Space') { e.preventDefault(); cerrarLeyenda(); } return; }
+  if (visible('ajustes')) { if (c === 'Enter') { e.preventDefault(); $('ajListo').click(); } return; }
+  if (visible('mapa')) { if (c === 'Enter') { e.preventDefault(); cerrarMapa(); } return; }
+  if (visible('pausa')) { if (c === 'Enter' || c === 'Space') { e.preventDefault(); $('pSeguir').click(); } return; }
+  if (visible('inicio')) { if (c === 'Enter' || c === 'Space') { e.preventDefault(); $('btnJugar').click(); } return; }
+  if (visible('final')) { if (c === 'Enter') { e.preventDefault(); $('btnOtra').click(); } return; }
+  if (!S || S.fin || M.pausa) return;
+  const m = c.match(/^(?:Digit|Numpad)([1-9])$/);
+  if (m) { const id = M.teclas && M.teclas[+m[1] - 1]; if (id && !HS[id].classList.contains('hide')) { e.preventDefault(); tocarObjeto(id); } return; }
+  if (S.area === 'juegos' && (c === 'ArrowUp' || c === 'Space')) return;   // el minijuego usa estas para saltar
+  if (c === 'ArrowLeft' || c === 'KeyA') { e.preventDefault(); pulsar(flechas.izq); }
+  else if (c === 'ArrowRight' || c === 'KeyD') { e.preventDefault(); pulsar(flechas.der); }
+  else if (c === 'KeyH' || c === 'Slash') mostrarControles(true);
+});
+// flechas del teclado no deben mover la página dentro del iframe
+addEventListener('keydown', e => { if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code) && e.target === document.body) e.preventDefault(); }, { passive: false });
+function mostrarControles(forzar) {
+  if (!PUNTERO_FINO && !forzar) return;
+  let n = 0; try { n = +(localStorage.getItem('desvelo_controles') || 0); } catch (e) {}
+  if (n >= 3 && !forzar) return;
+  try { localStorage.setItem('desvelo_controles', String(n + 1)); } catch (e) {}
+  const el = $('teclasOv'); el.classList.remove('hide'); clearTimeout(M.ctlT);
+  M.ctlT = setTimeout(() => el.classList.add('hide'), 7000);
+}
+$('saltarTuto').addEventListener('pointerdown', e => {
+  e.preventDefault(); e.stopPropagation();
+  M.coach = null; $('coach').classList.add('hide'); $('saltarTuto').classList.add('hide');
+  try { almacen().setItem('desvelo_leyenda', '1'); } catch (er) {}
+  toast('Tutorial saltado. ¡Aguanta hasta las 11:00 pm! 💪'); sonar('click');
+});
+
+// la etiqueta del evento lleva al lugar donde se aprovecha (opcional, nunca obligatorio)
+$('evPill').addEventListener('pointerdown', e => { if (!S || !S.evento || !$('evPill').classList.contains('ir')) return; e.preventDefault(); e.stopPropagation(); irArea(S.evento.def.area); });
+addEventListener('keydown', e => { if (e.code === 'KeyB' && S && !S.fin && !M.pausa && !$('btnBano').classList.contains('hide')) { e.preventDefault(); irBano(); } });
+Object.assign(EN, {
+  'Ir': 'Go', 'En pausa mientras está en el baño': 'Paused while in the bathroom',
+  'Tiene muchas ganas: sin ir al baño pierde concentración 🚽': 'Really needs to go: focus drops until they use the bathroom 🚽',
+  'Sueño x1.15 por los nervios. Lee 8 páginas en el escritorio para la medalla.': 'Sleep x1.15 from nerves. Read 8 pages at the desk for the medal.',
+  'Opcional: frente a la TV el ánimo no baja, pero el sofá da sueño (x1.3). Mira 30 s con sueño bajo 70 para la medalla.': 'Optional: in front of the TV mood does not drop, but the couch makes you sleepy (x1.3). Watch 30 s with sleep under 70 for the medal.',
+  'Producción está caída. La consola se abre donde estés: toca cada bicho 🐛 antes de que se acabe su anillo.': 'Production is down. The console opens wherever you are: tap each bug 🐛 before its ring runs out.',
+});
+
+// iOS: el audio solo se reanuda dentro de un gesto del jugador (requisito técnico de CrazyGames)
+['pointerdown', 'touchend', 'keydown'].forEach(ev => addEventListener(ev, () => { try { if (AC && AC.state === 'suspended' && CONFIG.sonido && !M.muteSDK) AC.resume(); } catch (e) {} }, true));
+
+// menú y pantalla final: si no caben en la altura (iframe 800×450 de CrazyGames), se encogen hasta caber
+function encajarPantallas() {
+  for (const id of ['inicio', 'final']) {
+    const el = $(id); if (!el || el.classList.contains('hide')) continue;
+    for (let it = 0; it < 3; it++) {
+      const hijos = [...el.children].filter(c => c.offsetParent !== null && getComputedStyle(c).position !== 'absolute');
+      if (!hijos.length) break;
+      const top = Math.min(...hijos.map(c => c.getBoundingClientRect().top)), bot = Math.max(...hijos.map(c => c.getBoundingClientRect().bottom));
+      const disp = el.clientHeight - 24, z = +(el.style.getPropertyValue('--mz') || 1);
+      const nz = Math.max(0.5, Math.min(1, z * disp / Math.max(1, bot - top)));
+      if (Math.abs(nz - z) < 0.01) break;
+      el.style.setProperty('--mz', nz.toFixed(3));
+    }
+  }
+}
+setInterval(encajarPantallas, 300); addEventListener('resize', encajarPantallas);
+
+/* ---------- CELULAR EN PANTALLA: apps y LLAMADA INTERACTIVA ----------
+   Al tocar el celular sale un teléfono grande con apps. "Llamar" abre los contactos; la llamada timbra, contesta y conversa:
+   el jugador elige qué responder (más ánimo o menos sueño). Puede colgar cuando quiera. El juego va al 35% mientras usa el celular. */
+const CONTACTOS = [
+  { id: 'mama', av: '👩', nombre: 'Mamá', sub: 'Siempre te anima', l: ['¿Todavía despierto? ¡Tú puedes! 💪', '¿Ya comiste algo? Come algo rico 🍎'] },
+  { id: 'amigo', av: '🧑', nombre: 'Andrés', sub: 'También está desvelado', l: ['¡Yo también sigo despierto! 😵', '¿Apostamos quién aguanta más? 😏'] },
+  { id: 'equipo', av: '👥', nombre: 'Equipo de trabajo', sub: 'Ayuda con el deploy (+15%)', deploy: true, l: ['¡Vimos el error, te ayudamos! 🔧', '¿Revisas los logs mientras subimos el fix?'] },
+];
+const RESP_LLAM = [
+  [{ t: '😂 ¡Cuéntame algo chistoso!', ef: { animo: 6 }, r: 'Jajaja, ¿sabes por qué el café no duerme? ¡Porque está en grano! ☕😂' }, { t: '❓ Hazme una pregunta difícil', ef: { sueno: -3 }, r: 'A ver… ¿cuánto es 17 × 3? 🤔 ¡Piensa rápido!' }],
+  [{ t: '🎵 ¡Cántame algo!', ef: { animo: 6 }, r: '🎶 Despierta, despierta, que ya casi amanece… 🎶' }, { t: '🧠 Dime un dato curioso', ef: { sueno: -3 }, r: 'Los pulpos tienen tres corazones 🐙 ¡Loco!' }],
+];
+function telPant(id) { ['celInicio', 'celContactos', 'celLlamada'].forEach(p => $(p).classList.toggle('hide', p !== id)); }
+function telAbrir() {
+  if (!S || S.fin) return;
+  telPant('celInicio'); $('celHora').textContent = horaTxt(minutos());
+  document.querySelectorAll('#celInicio .apps button').forEach(b => { if (!b.querySelector('.k')) { const k = document.createElement('span'); k.className = 'k'; k.textContent = b.dataset.k; b.prepend(k); } });
+  $('phoneMenu').classList.remove('hide'); animar('celularMira', 999); sonar('celular');
+}
+function telCerrar() {
+  if (M.llam) llamFin(true);
+  $('phoneMenu').classList.add('hide'); if (S && S.anim && (S.anim.tipo === 'celularMira' || S.anim.tipo === 'llamar')) S.anim = null;
+}
+function llamarContactos() {
+  if (!S || S.fin || estadoBoton('llamar') !== 'ok') return;
+  const L = $('contactos'); L.innerHTML = '';
+  CONTACTOS.filter(c => !c.deploy || S.deploy).forEach((c, i) => {
+    const b = document.createElement('button'); b.dataset.k = i + 1;
+    b.innerHTML = `<span class="k">${i + 1}</span><span class="av">${c.av}</span><span><b>${T(c.nombre)}</b><small>${T(c.sub)}</small></span>`;
+    b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); llamarA(c); });
+    L.appendChild(b);
+  });
+  telPant('celContactos'); sonar('click');
+}
+function chatMsg(txt, cls) { const el = document.createElement('div'); el.className = 'msg ' + cls; el.textContent = T(txt); const ch = $('llChat'); ch.appendChild(el); while (ch.children.length > 5) ch.firstChild.remove(); }
+function efTexto(ef) { const ic = { sueno: '💤', animo: '🙂', cafeina: '☕', hidratacion: '💧' }; return Object.keys(ef).map(k => `${ef[k] > 0 ? '+' : ''}${ef[k]} ${ic[k] || k}`).join('  '); }
+function llamarA(c) {
+  if (!S || S.fin || estadoBoton('llamar') !== 'ok') return;
+  M.llam = { c, fase: 'sonando', t: 0, ronda: 0, cobrado: false };
+  $('llAvatar').textContent = c.av; $('llNombre').textContent = T(c.nombre); $('llEstado').textContent = T('Llamando…');
+  $('llChat').innerHTML = ''; $('llResp').innerHTML = ''; $('celLlamada').classList.add('sonando');
+  telPant('celLlamada'); sonar('llamar');
+}
+function llamAplicar(ef) { const a = CONFIG.acciones.llamar, mE = MOD().efecto && MOD().efecto.llamar; const e2 = { ...ef }; if (mE) for (const k in e2) e2[k] *= mE; aplicar(e2); chatMsg(efTexto(e2), 'ef'); }
+function llamOpciones() {
+  const R = RESP_LLAM[M.llam.ronda % RESP_LLAM.length], box = $('llResp'); box.innerHTML = '';
+  R.forEach((o, i) => {
+    const b = document.createElement('button'); b.dataset.k = i + 1;
+    b.innerHTML = `<span class="k">${i + 1}</span>${T(o.t)}<small>${efTexto(o.ef)}</small>`;
+    b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); llamResponder(o); });
+    box.appendChild(b);
+  });
+  M.llam.fase = 'espera'; M.llam.t = 0;
+}
+function llamResponder(o) {
+  const L = M.llam; if (!L || L.fase !== 'espera') return;
+  $('llResp').innerHTML = ''; chatMsg(o.t, 'yo'); llamAplicar(o.ef); sonar('pop');
+  L.fase = 'oye'; L.t = 0; L.resp = o.r;
+}
+function llamFin(colgo) {
+  const L = M.llam; if (!L) return; M.llam = null;
+  $('celLlamada').classList.remove('sonando'); $('llResp').innerHTML = '';
+  ponerEspera('llamar'); contar('llamar');
+  if (S && S.anim && S.anim.tipo === 'llamar') animar('celularMira', 999);
+  if (colgo && L.fase !== 'fin') toast('📞 Colgaste');
+  setTimeout(() => { if (!M.llam && !$('phoneMenu').classList.contains('hide')) telPant('celInicio'); }, 900);
+}
+function telUpdate(dt) {
+  if ($('phoneMenu').classList.contains('hide')) { if (M.llam) llamFin(false); return; }
+  if (!S || S.fin) { $('phoneMenu').classList.add('hide'); M.llam = null; return; }
+  $('celHora').textContent = horaTxt(minutos());
+  const L = M.llam; if (!L) return; L.t += dt; L.tot = (L.tot || 0) + dt;
+  const a = CONFIG.acciones.llamar;
+  if (L.fase === 'sonando') {
+    if (L.t > 0.55 && L.t - dt <= 0.55) sonar('llamar');
+    if (L.t < 1.7) return;
+    $('celLlamada').classList.remove('sonando');
+    const nadie = !L.c.deploy && minutos() >= a.nadieContesta.desdeMin && Math.random() < a.nadieContesta.prob;
+    if (nadie) { $('llEstado').textContent = T('No contesta…'); llamAplicar({ animo: a.nadieContesta.animo }); animar('llamar', 999, { quien: 'nadie' }); L.fase = 'fin'; L.t = 0; return; }
+    $('llEstado').textContent = '00:00'; L.inicio = L.tot;
+    animar('llamar', 999, { quien: L.c.deploy ? 'equipo' : 'hola' });
+    llamAplicar({ sueno: -4, animo: L.c.deploy ? 13 : 8 });
+    if (L.c.deploy && S.deploy) { S.deploy.prog = Math.min(100, S.deploy.prog + 15); chatMsg('🚀 Deploy +15%', 'ef'); }
+    chatMsg(L.c.l[0], 'ella'); sonar('celular'); llamOpciones(); return;
+  }
+  if (L.inicio != null && L.fase !== 'fin') { const s2 = Math.floor(L.tot - L.inicio); $('llEstado').textContent = `00:${String(Math.max(0, s2)).padStart(2, '0')}`; }
+  if (L.fase === 'espera' && L.t > 7) { chatMsg('¿Aló? ¿Sigues ahí? 😴', 'ella'); L.fase = 'fin'; L.t = 0; return; }
+  if (L.fase === 'oye' && L.t > 0.9) {
+    chatMsg(L.resp, 'ella'); L.ronda++;
+    if (L.ronda >= 2) { setTimeout(() => M.llam === L && chatMsg('¡Bueno, a seguir despierto! 👋', 'ella'), 900); L.fase = 'fin'; L.t = -0.9; return; }
+    L.acum = (L.acum || 0) + L.t; L.fase = 'pausa'; L.t = 0; return;
+  }
+  if (L.fase === 'pausa' && L.t > 1.1) { chatMsg(L.c.l[1], 'ella'); L.acum = (L.acum || 0) + L.t; llamOpciones(); return; }
+  if (L.fase === 'fin' && L.t > 1.6) { sonar('click'); llamFin(false); }
+}
+// teclado dentro del celular: 1–4 eligen, 0 o X cierran/cuelgan
+addEventListener('keydown', e => {
+  if ($('phoneMenu').classList.contains('hide') || e.ctrlKey || e.metaKey || e.altKey) return;
+  const m = e.code.match(/^(?:Digit|Numpad)([0-9])$/);
+  if ((m && m[1] === '0') || e.code === 'KeyX') { e.preventDefault(); e.stopImmediatePropagation(); if (M.llam) llamFin(true); else telCerrar(); return; }
+  if (!m) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  const pant = ['celInicio', 'celContactos', 'celLlamada'].find(p => !$(p).classList.contains('hide'));
+  const b = [...$(pant).querySelectorAll('button[data-k]')].find(x => x.dataset.k === m[1]);
+  if (b) b.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true }));
+}, true);
+
+/* ---------- CASA DE DOS PISOS (noches 21–30) ---------- */
+function esDosPisos(n) { const N = nivDef(n); return !N.secreto && n >= CONFIG.dosPisos.desdeNivel; }
+function pisoDe(a) { return S && esDosPisos(S.nivel) && CONFIG.dosPisos.piso2[a] != null ? 2 : 1; }
+const PISO2 = new THREE.Group(); PISO2.visible = false; scene.add(PISO2);
+{
+  // pared y piso propios del segundo piso (otro papel tapiz para que se note el cambio)
+  const [pc2, px2] = lienzo(32, 32); px2.fillStyle = '#3a2f5e'; px2.fillRect(0, 0, 32, 32); px2.fillStyle = '#433770'; for (let i = 0; i < 4; i++) px2.fillRect(i * 8, 0, 3, 32);
+  px2.fillStyle = '#5a4a8f'; [[4, 8], [20, 24], [12, 16], [28, 4]].forEach(([a, b]) => { px2.beginPath(); px2.arc(a, b, 1.4, 0, 7); px2.fill(); });
+  const cx = -56.5, ancho = 22;
+  const pared2 = new THREE.Mesh(new THREE.PlaneGeometry(ancho, 8), new THREE.MeshLambertMaterial({ map: texRep(pc2, ancho / 1.1, 8 / 1.1) })); pared2.position.set(cx, 4, -1.4); PISO2.add(pared2);
+  const [fc, fx] = lienzo(64, 64); for (let r = 0; r < 4; r++) { fx.fillStyle = r % 2 ? '#7a5a44' : '#6d4f3b'; fx.fillRect(0, r * 16, 64, 15); fx.fillStyle = '#4a3326'; fx.fillRect(0, r * 16 + 15, 64, 1); }
+  const suelo2 = new THREE.Mesh(new THREE.PlaneGeometry(ancho, 12), new THREE.MeshLambertMaterial({ map: texRep(fc, ancho / 1.6, 12 / 1.6) })); suelo2.rotation.x = -Math.PI / 2; suelo2.position.set(cx, 0, 4.6); PISO2.add(suelo2);
+  const zoc = caja(ancho, 0.16, 0.06, '#241c3d', false); zoc.position.set(cx, 0.08, -1.36); PISO2.add(zoc);
+  // escaleras: bajan desde el segundo piso (a la derecha de la Sala de TI) y suben desde el piso 1 (a la izquierda de la TV)
+  const escalera = (x, sube) => {
+    const g = new THREE.Group(); g.position.set(x, 0, -0.6);
+    for (let i = 0; i < 9; i++) { const e = caja(1.1, 0.2, 0.32, i % 2 ? '#8a6a52' : '#7a5c46'); e.position.set(0, 0.1 + i * 0.22 * (sube ? 1 : 0.5), -i * 0.08); e.scale.y = 1; g.add(e); }
+    const bar = caja(0.06, 2.4, 0.06, '#c9a77a'); bar.position.set(0.6, 1.2, -0.3); bar.rotation.x = sube ? 0.35 : 0; g.add(bar);
+    const t = cartel(g, 0.9, 0.34, textoTex(128, 48, '#ffd36b', '#2a1d0f', sube ? '⬆ PISO 2' : '⬇ PISO 1', 'bold 26px sans-serif'), 0, 2.5, 0.1);
+    return g;
+  };
+  PISO2.add(escalera(-47.6, false));
+  PISO2.userData.subir = escalera(-11.4, true); PISO2.add(PISO2.userData.subir);
+  const lampara = new THREE.PointLight('#ffd9a0', 1.2, 9, 1.4); lampara.position.set(cx, 3.4, 1); PISO2.add(lampara);
+}
+function ponerDosPisos(on) {
+  PISO2.visible = !!on; M.dosPisos = !!on;
+  const g = AREA_G.internet.userData; if (g.decorCasa) { g.decorCasa.forEach(o => o.visible = on ? false : ESCENARIO !== 'oficina'); g.decorOfi.visible = on || ESCENARIO === 'oficina'; }
+  if (on) { for (const k in CONFIG.dosPisos.nombres) { const L = CONFIG.areas.lista[k], r = CONFIG.dosPisos.nombres[k]; L.nombre = r.nombre; L.icono = r.icono; if (r.progreso) L.progreso.nombre = r.progreso; } }
+  else if (ESCENARIO === 'casa') for (const k in CONFIG.dosPisos.nombres) { const L = CONFIG.areas.lista[k], c = NOMBRES_CASA[k]; L.nombre = c.nombre; L.icono = c.icono; L.progreso.nombre = c.progreso; }
+  if (on) setTimeout(() => toast('🏠 Casa de dos pisos: la escalera está a la izquierda de la TV'), 2600);
+}
+
+/* ---------- EMERGENCIAS en un cuarto concreto ---------- */
+const EM3D = new THREE.Group(); scene.add(EM3D); EM3D.visible = false;
+const EMF = { fuego: new THREE.Group(), fuga: new THREE.Group(), servidor: new THREE.Group() };
+Object.values(EMF).forEach(g => { g.visible = false; EM3D.add(g); });
+{
+  const mF = new THREE.MeshBasicMaterial({ color: '#ff7a1a', transparent: true, opacity: 0.9 }), mF2 = new THREE.MeshBasicMaterial({ color: '#ffd23a', transparent: true, opacity: 0.95 });
+  for (let i = 0; i < 5; i++) { const c = new THREE.Mesh(new THREE.ConeGeometry(0.16 + (i % 2) * 0.06, 0.6, 10), i % 2 ? mF : mF2); c.position.set(-0.8 + i * 0.4, 0.3, Math.sin(i) * 0.2); c.userData.f = i; EMF.fuego.add(c); }
+  const lF = new THREE.PointLight('#ff6a1a', 3, 5, 1.5); lF.position.set(0, 0.8, 0.3); EMF.fuego.add(lF); EMF.fuego.userData.luz = lF;
+  const charcoA = new THREE.Mesh(new THREE.CircleGeometry(0.9, 28), new THREE.MeshBasicMaterial({ color: '#5fb8ff', transparent: true, opacity: 0.55 })); charcoA.rotation.x = -Math.PI / 2; charcoA.position.y = 0.015; EMF.fuga.add(charcoA); EMF.fuga.userData.charco = charcoA;
+  for (let i = 0; i < 4; i++) { const d = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 6), new THREE.MeshBasicMaterial({ color: '#8fd0ff' })); d.userData.f = i; EMF.fuga.add(d); }
+  const tubo = caja(2.6, 0.12, 0.12, '#9aa3b5'); tubo.position.set(0, 2.9, -1.2); EMF.fuga.add(tubo);
+  const lS = new THREE.PointLight('#ff2a3a', 3, 6, 1.4); lS.position.set(0, 2.2, 0.2); EMF.servidor.add(lS); EMF.servidor.userData.luz = lS;
+  for (let i = 0; i < 4; i++) { const h = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 8), new THREE.MeshBasicMaterial({ color: '#555b6b', transparent: true, opacity: 0.35 })); h.userData.f = i; EMF.servidor.add(h); }
+}
+// puntos de la habitación donde salen los objetivos (relativos al centro del cuarto)
+const EM_PUNTOS = [[-1.5, 0.5, 0.7], [1.4, 0.6, 0.8], [-0.7, 1.6, -0.4], [0.9, 1.4, -0.3], [0.2, 0.35, 1.1], [-1.8, 1.2, 0.2], [1.8, 1.1, 0.3]];
+function limpiarEmergencia() {
+  document.querySelectorAll('.emObj').forEach(e => e.remove()); EM3D.visible = false; Object.values(EMF).forEach(g => g.visible = false);
+  if (M.luzEm) { hemi.intensity = M.luzEm.h; luna.intensity = M.luzEm.l; M.luzEm = null; }
+  $('emPill') && $('emPill').classList.add('hide');
+  if (S) { S.emerg = null; S.emergHechas = S.emergHechas || 0; }
+}
+function emergPlan() {
+  const N = NIV(); if (!N.emergencias) { S.emergProx = null; return; }
+  const E = CONFIG.emergencias; S.emergQuedan = N.emergencias; S.emergProx = N.segundos * E.primeraFraccion + Math.random() * 10;
+}
+function nuevaEmergencia() {
+  const E = CONFIG.emergencias, ids = Object.keys(E.lista).filter(id => id !== S.ultimaEm && !(id === 'domicilio' && !CONFIG.areas.lista.parque));
+  const id = ids[Math.floor(Math.random() * ids.length)], def = E.lista[id];
+  // prefiere un cuarto donde NO estás (si es posible, en el otro piso) para que haya que moverse
+  let ops = def.lugares.filter(l => l !== S.area && !areaBloqueada(l)); if (!ops.length) ops = def.lugares;
+  const otros = ops.filter(l => pisoDe(l) !== pisoDe(S.area)); if (otros.length && Math.random() < 0.6) ops = otros;
+  const lugar = ops[Math.floor(Math.random() * ops.length)];
+  S.emerg = { id, def, lugar, rest: def.seg, total: def.seg, hechos: 0, objs: [], creados: false };
+  S.ultimaEm = id; S.emergQuedan--;
+  const L = CONFIG.areas.lista[lugar], nom = `${L.icono} ${T(L.nombre)}` + (M.dosPisos && lugar !== 'parque' ? ` (${T('Piso')} ${pisoDe(lugar)})` : '');
+  toast(T(def.aviso).replace('{L}', nom)); def.bueno ? sonar('celular') : sonar('alarma'); vib([120, 60, 120]);
+  if (def.oscuro) { M.luzEm = { h: hemi.intensity, l: luna.intensity }; hemi.intensity *= 0.25; luna.intensity *= 0.15; }
+  const g3 = EMF[id]; if (g3) { g3.visible = true; EM3D.visible = true; if (id === 'fuego') g3.position.set(L.x - 1.7, 0, -0.5); else g3.position.set(L.x, 0, id === 'fuga' ? 0.4 : 0); }
+}
+function emergObjetivos() {
+  const E = S.emerg, def = E.def; E.creados = true;
+  const pts = EM_PUNTOS.slice().sort(() => Math.random() - 0.5).slice(0, def.n);
+  pts.forEach((p, i) => {
+    const o3 = new THREE.Object3D(); o3.position.set(CONFIG.areas.lista[E.lugar].x + p[0], p[1], p[2]); scene.add(o3);
+    const el = document.createElement('button'); el.className = 'emObj' + (def.bueno ? ' bueno' : ''); el.innerHTML = `<span class="k">${i + 1}</span><em>${def.fin && i === def.n - 1 ? def.fin : def.obj}</em>`;
+    const ob = { el, o3, ok: false, k: i + 1 };
+    el.addEventListener('pointerdown', ev => { ev.preventDefault(); ev.stopPropagation(); emergTocar(ob); });
+    $('scene').appendChild(el); E.objs.push(ob);
+  });
+  toast(T(def.accion)); sonar('aparece');
+}
+function emergTocar(ob) {
+  const E = S && S.emerg; if (!E || ob.ok || S.fin) return;
+  // la llave (🔧) de la fuga va al final: primero las gotas
+  if (E.def.fin && ob.k === E.def.n && E.objs.some(o => !o.ok && o !== ob)) { ob.el.animate([{ transform: 'translate(-50%,-50%) translateX(-6px)' }, { transform: 'translate(-50%,-50%) translateX(6px)' }, { transform: 'translate(-50%,-50%)' }], 200); toast('Primero seca las gotas 💧'); return; }
+  ob.ok = true; E.hechos++; ob.el.classList.add('ok'); ob.el.innerHTML = '<em>✅</em>'; setTimeout(() => { ob.el.remove(); ob.o3.removeFromParent(); }, 300);
+  sfx(520 + E.hechos * 120, 0.09, 'triangle', 0.09); vib(10);
+  if (E.hechos >= E.def.n) emergFin(true);
+}
+function emergFin(ok) {
+  const E = S.emerg; if (!E) return; const def = E.def, L = CONFIG.areas.lista[E.lugar];
+  E.objs.forEach(o => { o.el.remove(); o.o3.removeFromParent(); });
+  if (ok) { aplicar(def.premio); S.emergHechas = (S.emergHechas || 0) + 1; toast(def.bueno ? '🍕 ¡Pedido recibido!' : '✅ ¡Emergencia resuelta!'); sonar('exito'); confetiChico(); }
+  else { aplicar(def.castigo); toast(T(def.fallo).replace('{L}', `${L.icono} ${T(L.nombre)}`)); sonar('falla'); vib([80, 40, 80]); }
+  limpiarEmergencia();
+  S.emergProx = S.quedaEm = null;
+  const N = NIV(), C = CONFIG.emergencias;
+  if (S.emergQuedan > 0) { const t = S.real + C.separacionSeg[0] + Math.random() * (C.separacionSeg[1] - C.separacionSeg[0]); if (t < N.segundos - C.ultimoAntesDelFinSeg) S.emergProx = t; }
+}
+function confetiChico() { try { for (let i = 0; i < 14; i++) { const c = document.createElement('i'); c.className = 'emConf'; c.style.left = (45 + Math.random() * 10) + '%'; c.style.background = ['#ffd36b', '#5cd38a', '#4fb6e8', '#ff7ab6'][i % 4]; c.style.setProperty('--dx', (Math.random() * 260 - 130) + 'px'); $('scene').appendChild(c); setTimeout(() => c.remove(), 900); } } catch (e) {} }
+function emergUpdate(dt) {
+  if (S.emergProx === undefined) emergPlan();
+  const E = S.emerg;
+  if (!E) { if (S.emergProx != null && S.real >= S.emergProx && !S.deploy && !(S.banoT > 0)) nuevaEmergencia(); return; }
+  E.rest -= dt;
+  const enSitio = S.area === E.lugar && S.cambio <= 0 && !(S.banoT > 0);
+  if (enSitio && !E.creados) emergObjetivos();
+  if (!enSitio && E.creados) { E.objs.forEach(o => o.el.classList.add('hide')); } else E.objs.forEach(o => o.el.classList.remove('hide'));
+  if (E.rest <= 0) emergFin(false);
+}
+function emergHUD(t) {
+  const E = S && S.emerg, pill = $('emPill');
+  if (!E || S.fin) { pill.classList.add('hide'); app.classList.remove('emActiva'); return; }
+  const L = CONFIG.areas.lista[E.lugar], lejos = E.lugar !== S.area;
+  app.classList.toggle('emActiva', E.creados && !lejos);
+  pill.classList.remove('hide'); pill.classList.toggle('ir', lejos); pill.classList.toggle('bueno', !!E.def.bueno); pill.classList.toggle('urge', E.rest < 10);
+  const txt = `${T(E.def.nombre)} · ${L.icono} ${T(L.nombre)}${M.dosPisos && E.lugar !== 'parque' ? ' · ' + T('Piso') + ' ' + pisoDe(E.lugar) : ''} · ${Math.ceil(E.rest)} s${lejos ? ' · ' + T('Ir') + ' ➜' : ` · ${E.hechos}/${E.def.n}`}`;
+  if (pill._t !== txt) { pill._t = txt; pill.textContent = txt; }
+  pill.style.setProperty('--p', (E.rest / E.total * 100).toFixed(1) + '%');
+  // objetivos sobre el 3D
+  E.objs.forEach(o => { if (o.ok) return; const p = proyectar(o.o3, 0, {}); o.el.style.left = p.x + 'px'; o.el.style.top = p.y + 'px'; });
+  // efectos 3D
+  const g = EMF[E.id];
+  if (E.id === 'fuego') { g.children.forEach(c => { if (c.userData.f != null) { c.scale.y = 0.8 + Math.abs(Math.sin(t * 9 + c.userData.f * 2)) * 0.6 * (1 - E.hechos / E.def.n * 0.8); c.scale.x = c.scale.z = 1 - E.hechos / E.def.n * 0.7; } }); g.userData.luz.intensity = (2.4 + Math.sin(t * 17) * 0.8) * (1 - E.hechos / E.def.n); }
+  if (E.id === 'fuga') { g.userData.charco.scale.setScalar(0.4 + (1 - E.rest / E.total) * 1.4); g.children.forEach(c => { if (c.userData.f != null) c.position.set(-0.9 + c.userData.f * 0.6, 2.8 - ((t * 1.6 + c.userData.f * 0.37) % 1) * 2.8, -1.1); }); }
+  if (E.id === 'servidor') { g.userData.luz.intensity = Math.sin(t * 8) > 0 ? 3.5 : 0.3; g.children.forEach(c => { if (c.userData.f != null) { const k = (t * 0.4 + c.userData.f * 0.25) % 1; c.position.set(-1.7 + (c.userData.f % 2) * 3.5, 2.3 + k * 1.2, -0.6); c.scale.setScalar(0.6 + k * 1.2); c.material.opacity = 0.4 * (1 - k); } }); }
+  if (E.def.oscuro && M.luzEm) { const f = Math.random() < 0.03 ? 0.6 : 0.25; hemi.intensity = M.luzEm.h * f; }
+}
+$('emPill').addEventListener('pointerdown', e => { if (!S || !S.emerg || S.emerg.lugar === S.area) return; e.preventDefault(); e.stopPropagation(); irArea(S.emerg.lugar); });
+// teclado: si hay objetivos de emergencia a la vista, 1–9 los tocan primero
+addEventListener('keydown', e => {
+  const E = S && S.emerg; if (!E || !E.creados || S.area !== E.lugar || e.ctrlKey || e.metaKey || e.altKey || !$('phoneMenu').classList.contains('hide')) return;
+  const m = e.code.match(/^(?:Digit|Numpad)([1-9])$/); if (!m) return;
+  const ob = E.objs.find(o => o.k === +m[1] && !o.ok); if (!ob) return;
+  e.preventDefault(); e.stopImmediatePropagation(); emergTocar(ob);
+}, true);
+Object.assign(EN, {
+  '🔥 Fuego': '🔥 Fire', '💧 Fuga de agua': '💧 Water leak', '🖥️ Servidor caído': '🖥️ Server down', '⚡ Se fue la luz': '⚡ Power outage', '🛎️ ¡Llegó el domicilio!': '🛎️ Delivery is here!',
+  '¡Se prendió fuego en {L}!': 'Fire in {L}!', '¡Hay una fuga de agua en {L}!': 'Water leak in {L}!', '¡El servidor se cayó! Ve a la {L}': 'The server crashed! Go to the {L}', '¡Apagón! Sube los tacos en {L}': 'Blackout! Flip the breakers in {L}', '¡Tocan la puerta! Recibe el pedido en {L}': 'Doorbell! Get the delivery at {L}',
+  'Toca las llamas para apagarlas 🧯': 'Tap the flames to put them out 🧯', 'Seca las gotas y cierra la llave 🔧': 'Wipe the drops, then close the valve 🔧', 'Arregla cada bug del servidor': 'Fix every server bug', 'Sube los 3 tacos de la luz': 'Flip the 3 breakers', 'Recibe el pedido 🍕': 'Grab the order 🍕',
+  '🔥 Se quemó {L}… qué susto': '🔥 {L} got burned… scary', '💧 Se inundó {L}': '💧 {L} got flooded', '🖥️ El servidor siguió caído… te regañaron': '🖥️ The server stayed down… you got scolded', '⚡ Sin luz el sueño ganó terreno': '⚡ In the dark, sleep crept in', '🛵 El domiciliario se fue…': '🛵 The delivery guy left…',
+  '🍕 ¡Pedido recibido!': '🍕 Order received!', '✅ ¡Emergencia resuelta!': '✅ Emergency handled!', 'Primero seca las gotas 💧': 'Wipe the drops first 💧',
+  'Sala de TI': 'IT room', 'Cuarto de juegos': 'Game room', '🪜 Subes al piso 2': '🪜 Upstairs to floor 2', '🪜 Bajas al piso 1': '🪜 Downstairs to floor 1', '🏠 Casa de dos pisos: la escalera está a la izquierda de la TV': '🏠 Two-floor house: the stairs are left of the TV',
+  '🏠 Casa de 2 pisos': '🏠 Two-floor house', '🚨 Emergencias': '🚨 Emergencies',
+  'Casa de dos pisos 🏠: arriba están el cuarto de juegos y la Sala de TI. Primeras emergencias 🔥💧': 'Two-floor house 🏠: the game room and IT room are upstairs. First emergencies 🔥💧',
+  'Más emergencias en distintos cuartos. Usa el plano 🗺️ o toca el aviso para ir directo.': 'More emergencies in different rooms. Use the map 🗺️ or tap the alert to go straight there.',
+  'Calor y fugas de agua 💧🥵': 'Heat and water leaks 💧🥵', 'Vecinos de fiesta y el servidor inestable 🎉🖥️': 'Party next door and a shaky server 🎉🖥️', 'Café frío y apagones ⚡🧊': 'Cold coffee and blackouts ⚡🧊',
+  'Noche pesada: 4 emergencias 😩': 'Rough night: 4 emergencies 😩', 'Todo tarda y el deploy va rápido ⏳': 'Everything is slow and the deploy is fast ⏳', 'Calor, fiesta y fugas 🥵🎉': 'Heat, party and leaks 🥵🎉',
+  '5 emergencias: corre entre pisos 🏃': '5 emergencies: run between floors 🏃', 'La noche final de la casa grande 🏠🔥': 'The big house finale 🏠🔥',
+});
+
+function ocupadoCel() { return !!(S && (M.llam || !$('phoneMenu').classList.contains('hide') || (S.anim && ['celular', 'celularMira', 'llamar'].includes(S.anim.tipo)))); }
+Object.assign(EN, { 'En pausa mientras usa el celular': 'Paused while on the phone', '📵 Suelta el celular para leer': '📵 Put the phone down to read', '📵 Con el celular no avanza el estudio': '📵 No progress while on the phone' });
 
 })();
 </script>
