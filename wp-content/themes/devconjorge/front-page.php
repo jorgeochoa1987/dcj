@@ -69,6 +69,31 @@ $dcj_suscrito = isset( $_GET['suscrito'] ) ? sanitize_key( wp_unslash( $_GET['su
 	</div>
 </div>
 
+<?php
+$dcj_curso_url = 'https://curso.devconjorge.com/#inscripcion';
+?>
+<section class="section wrap" id="curso" aria-labelledby="curso-t">
+	<div class="curso glass reveal shine">
+		<span class="blob blob--coral-soft" aria-hidden="true"></span>
+		<div class="curso__copy">
+			<p class="eyebrow">TENEMOS CURSO</p>
+			<h2 id="curso-t" class="h2">Domina la inteligencia artificial en 30 días</h2>
+			<p class="lead">ChatGPT, Gemini y Claude desde cero. Un curso en vivo para quien no programa.</p>
+			<p class="lead">8 clases en vivo (martes y jueves, 75 minutos, 7:00 p. m. hora Colombia) para aprender a hablarle bien a la IA, elegir la herramienta correcta y revisar lo que te responde.</p>
+			<ul class="checks">
+				<li><?php dcj_el_icono( 'check', 20 ); ?>Salas de práctica de máximo 5 personas</li>
+				<li><?php dcj_el_icono( 'check', 20 ); ?>6 meses de grabaciones y comunidad</li>
+				<li><?php dcj_el_icono( 'check', 20 ); ?>Funciona con los planes gratis</li>
+			</ul>
+		</div>
+		<div class="curso__aside">
+			<p class="meta">Empieza el martes 19 de enero · Grupo fundador de 10 cupos</p>
+			<p class="curso__garantia">Si la primera clase no te convence, te devolvemos el 100%</p>
+			<a class="btn btn--lima btn--lg glow" href="<?php echo esc_url( $dcj_curso_url ); ?>" rel="noopener">Reservar cupo <?php dcj_el_icono( 'flecha', 18 ); ?></a>
+		</div>
+	</div>
+</section>
+
 <section class="section wrap" id="comunidad" aria-labelledby="comunidad-t">
 	<div class="section__head reveal">
 		<p class="eyebrow">LA COMUNIDAD</p>
