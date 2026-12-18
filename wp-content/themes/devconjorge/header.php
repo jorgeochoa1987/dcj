@@ -62,9 +62,15 @@ $dcj_inicio   = home_url( '/' );
 		</button>
 		<div class="nav__links" id="nav-links">
 			<?php
-			$dcj_pildoras = home_url( '/pildoras/' );
-			$dcj_en_pild  = is_page( 'pildoras' ) ? ' aria-current="page"' : '';
+			$dcj_pildoras  = home_url( '/pildoras/' );
+			$dcj_curso_url = 'https://curso.devconjorge.com/#inscripcion';
+			$dcj_en_pild   = is_page( 'pildoras' ) ? ' aria-current="page"' : '';
 			printf( '<a href="%s"%s>%s</a>', esc_url( $dcj_pildoras ), $dcj_en_pild, esc_html( 'Píldoras de IA productiva' ) );
+			printf(
+				'<a href="%s" rel="noopener">%s</a>',
+				esc_url( $dcj_curso_url ),
+				esc_html( 'Curso' )
+			);
 			if ( has_nav_menu( 'principal' ) ) {
 				wp_nav_menu(
 					array(
