@@ -96,7 +96,7 @@ $dcj_inicio   = home_url( '/' );
 			}
 			?>
 		</div>
-		<a class="btn btn--lima btn--sm" href="<?php echo esc_url( $dcj_redes['whatsapp']['url'] ); ?>">Únete al canal</a>
+		<a class="btn btn--lima btn--sm" href="<?php echo esc_url( $dcj_redes['whatsapp']['url'] ); ?>" title="Atención por WhatsApp · +57 311 206 5509" aria-label="Escríbeme por WhatsApp" rel="noopener" target="_blank">WhatsApp</a>
 	</nav>
 </header>
 

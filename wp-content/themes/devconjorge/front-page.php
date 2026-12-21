@@ -40,7 +40,7 @@ $dcj_suscrito = isset( $_GET['suscrito'] ) ? sanitize_key( wp_unslash( $_GET['su
 		<p class="lead">Noticias de inteligencia artificial en 60 segundos, de lunes a viernes. Cada video trae la fuente en pantalla y se convierte en un artículo que puedes leer con calma.</p>
 
 		<div class="row">
-			<a class="btn btn--lima btn--lg glow" href="<?php echo esc_url( $dcj_redes['whatsapp']['url'] ); ?>">Únete al canal de WhatsApp <?php dcj_el_icono( 'flecha', 18 ); ?></a>
+			<a class="btn btn--lima btn--lg glow" href="<?php echo esc_url( $dcj_redes['whatsapp']['url'] ); ?>" title="Atención por WhatsApp · +57 311 206 5509" aria-label="Escríbeme por WhatsApp" rel="noopener" target="_blank">Escríbeme por WhatsApp <?php dcj_el_icono( 'flecha', 18 ); ?></a>
 			<a class="btn btn--glass btn--lg" href="#videos">Míralo en 60 s</a>
 		</div>
 
@@ -114,7 +114,7 @@ $dcj_curso_url = 'https://curso.devconjorge.com/#inscripcion';
 					<span class="red__unit"><?php echo esc_html( $dcj_red['unidad'] ); ?></span>
 				<?php else : ?>
 					<span class="red__num red__num--txt">Nuevo</span>
-					<span class="red__unit"><?php echo esc_html( 'whatsapp' === $dcj_red['clave'] ? 'noticias diarias en tu chat' : $dcj_red['unidad'] ); ?></span>
+					<span class="red__unit"><?php echo esc_html( $dcj_red['unidad'] ); ?></span>
 				<?php endif; ?>
 				<a class="btn btn--glass btn--block" href="<?php echo esc_url( $dcj_red['url'] ); ?>" rel="me noopener" target="_blank" aria-label="<?php echo esc_attr( $dcj_red['accion'] . ' en ' . $dcj_red['nombre'] ); ?>"><?php echo esc_html( $dcj_red['accion'] ); ?></a>
 			</li>
@@ -122,9 +122,9 @@ $dcj_curso_url = 'https://curso.devconjorge.com/#inscripcion';
 	</ul>
 </section>
 
-<a class="wa-pegado" data-wa-pegado href="<?php echo esc_url( $dcj_redes['whatsapp']['url'] ); ?>" rel="noopener" target="_blank">
+<a class="wa-pegado" data-wa-pegado href="<?php echo esc_url( $dcj_redes['whatsapp']['url'] ); ?>" rel="noopener" target="_blank" title="Atención por WhatsApp · +57 311 206 5509" aria-label="Escríbeme por WhatsApp · +57 311 206 5509">
 	<?php dcj_el_icono( 'whatsapp', 20 ); ?>
-	<span>Únete a WhatsApp</span>
+	<span>Escríbeme</span>
 </a>
 
 <?php
