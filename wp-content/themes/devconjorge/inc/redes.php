@@ -52,10 +52,10 @@ function dcj_redes_base() {
 		),
 		'whatsapp'  => array(
 			'nombre' => 'WhatsApp',
-			'url'    => 'https://devconjorge.com/wp',
+			'url'    => 'https://wa.me/573112065509?text=Hola%20Jorge%2C%20te%20escribo%20desde%20devconjorge.com',
 			'cifra'  => 0,
-			'unidad' => 'en el canal',
-			'accion' => 'Unirme',
+			'unidad' => 'atención · +57 311 206 5509',
+			'accion' => 'Escríbeme',
 		),
 		'twitch'    => array(
 			'nombre' => 'Twitch',
@@ -74,8 +74,10 @@ function dcj_redes_base() {
  * @return array
  */
 function dcj_redes() {
-	$redes = array();
-	foreach ( dcj_redes_base() as $clave => $red ) {
+	$base       = dcj_redes_base();
+	$wa_atencion = $base['whatsapp']['url'];
+	$redes      = array();
+	foreach ( $base as $clave => $red ) {
 		$red['clave'] = $clave;
 		$red['url']   = get_theme_mod( "dcj_{$clave}_url", $red['url'] );
 		$red['cifra'] = absint( get_theme_mod( "dcj_{$clave}_cifra", $red['cifra'] ) );
@@ -85,6 +87,16 @@ function dcj_redes() {
 			if ( $en_vivo ) {
 				$red['cifra']   = $en_vivo;
 				$red['en_vivo'] = true;
+			}
+		}
+
+		// Si el Personalizador aún guarda el shortlink /wp o el canal, usar atención Business.
+		if ( 'whatsapp' === $clave ) {
+			$url_limpia = untrailingslashit( (string) $red['url'] );
+			$es_vieja   = (bool) preg_match( '#^https?://(www\.)?devconjorge\.com/wp$#i', $url_limpia )
+				|| false !== strpos( (string) $red['url'], 'whatsapp.com/channel/' );
+			if ( $es_vieja ) {
+				$red['url'] = $wa_atencion;
 			}
 		}
 

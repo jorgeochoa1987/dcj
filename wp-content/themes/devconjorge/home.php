@@ -73,10 +73,10 @@ $dcj_base    = get_option( 'page_for_posts' ) ? get_permalink( get_option( 'page
 <section class="wrap section">
 	<div class="cta-ws glass reveal">
 		<div>
-			<p class="cta-ws__t">Recibe el artículo del día en WhatsApp.</p>
-			<p class="muted">De lunes a viernes, 2 o 3 líneas y el enlace. Sin cadenas, sin spam.</p>
+			<p class="cta-ws__t">¿Dudas sobre IA? Escríbeme por WhatsApp.</p>
+			<p class="muted">Atención directa · +57 311 206 5509</p>
 		</div>
-		<a class="btn btn--lima btn--lg" href="<?php echo esc_url( dcj_redes()['whatsapp']['url'] ); ?>">Únete al canal</a>
+		<a class="btn btn--lima btn--lg" href="<?php echo esc_url( dcj_redes()['whatsapp']['url'] ); ?>" title="Atención por WhatsApp · +57 311 206 5509" aria-label="Escríbeme por WhatsApp" rel="noopener" target="_blank">Escríbeme por WhatsApp</a>
 	</div>
 </section>
 

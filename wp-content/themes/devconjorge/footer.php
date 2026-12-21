@@ -18,7 +18,7 @@ $dcj_bitacora = get_option( 'page_for_posts' ) ? get_permalink( get_option( 'pag
 		<div class="footer__top">
 			<div class="footer__cta">
 				<p class="footer__lema">Un video al día. Una conversación todos los días.</p>
-				<a class="btn btn--lima" href="<?php echo esc_url( $dcj_redes['whatsapp']['url'] ); ?>">Únete al canal de WhatsApp</a>
+				<a class="btn btn--lima" href="<?php echo esc_url( $dcj_redes['whatsapp']['url'] ); ?>" title="Atención por WhatsApp · +57 311 206 5509" aria-label="Escríbeme por WhatsApp" rel="noopener" target="_blank">Escríbeme por WhatsApp</a>
 			</div>
 			<ul class="footer__redes">
 				<?php foreach ( $dcj_redes as $dcj_red ) : ?>
